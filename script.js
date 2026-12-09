@@ -47,21 +47,6 @@
     io.observe(el);
   });
 
-  /* Contadores */
-  const cio = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = 1600;
-      const tick = (t) => {
-        const p = Math.min((t - t0) / dur, 1);
-        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      setTimeout(() => requestAnimationFrame(tick), 300);
-      cio.unobserve(el);
-    });
-  }, { threshold: 0.6 });
-  document.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
 
   /* Header ao rolar */
   const header = document.querySelector('.site-header');
@@ -91,16 +76,11 @@
   onMethod(); addEventListener('scroll', onMethod, { passive: true });
 
   if (fine && !reduce) {
-    /* Luz do cursor + parallax do monograma */
+    /* Luz do cursor */
     const root = document.documentElement;
-    const mono = document.querySelector('.hero-monogram');
     addEventListener('pointermove', (e) => {
       root.style.setProperty('--mx', e.clientX + 'px');
       root.style.setProperty('--my', e.clientY + 'px');
-      if (mono) {
-        mono.style.setProperty('--px', ((e.clientX / innerWidth - 0.5) * -30) + 'px');
-        mono.style.setProperty('--py', ((e.clientY / innerHeight - 0.5) * -20) + 'px');
-      }
     }, { passive: true });
 
     /* Reflexo do vidro segue o ponteiro dentro de cada componente */
@@ -223,11 +203,46 @@
     const servs = [...form.querySelectorAll('input[name="servico"]:checked')].map((c) => c.value);
     const msg = [
       `Olá! Sou ${nome.value.trim()}${form.empresa.value.trim() ? `, da ${form.empresa.value.trim()}` : ''}.`,
-      'Quero solicitar um orçamento.',
+      'Quero receber a análise gratuita.',
       servs.length ? `Interesse: ${servs.join(', ')}.` : '',
       `Meu WhatsApp: ${whats.value}`,
     ].filter(Boolean).join('\n');
     note.textContent = 'Abrindo o WhatsApp com sua mensagem…'; note.classList.add('ok');
     window.open(`https://wa.me/5527981786015?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });
+})();
+
+/* ---------- FAQ: lista recolhida atrás de um botão ---------- */
+(() => {
+  const btn = document.querySelector('.faq-toggle');
+  const panel = document.getElementById('faq-list');
+  if (!btn || !panel) return;
+  const label = btn.querySelector('.faq-toggle-label');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('open', open);
+    panel.inert = !open;
+    label.textContent = open ? 'Ocultar perguntas' : 'Ver perguntas';
+    if (!open) panel.querySelectorAll('details[open]').forEach((d) => { d.open = false; });
+  });
+})();
+
+/* ---------- Menu do celular ---------- */
+(() => {
+  const header = document.querySelector('.site-header');
+  const btn = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('menu-mobile');
+  if (!header || !btn || !menu) return;
+  const set = (open) => {
+    header.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    menu.inert = !open;
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', (e) => { if (!header.contains(e.target)) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
+  matchMedia('(min-width: 981px)').addEventListener('change', (m) => { if (m.matches) set(false); });
 })();

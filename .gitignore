@@ -4,3 +4,6 @@ assets/sheet.jpg
 *.part
 .DS_Store
 Thumbs.db
+
+# rascunhos de comparação (não publicar)
+sketches/

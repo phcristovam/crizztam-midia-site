@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
   <!-- Filtro SVG usado pelo liquid glass (refração) -->
@@ -32,12 +32,26 @@
       </a>
       <ul class="nav-links">
         <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#quem-somos">Quem somos</a></li>
         <li><a href="#metodo">Como trabalhamos</a></li>
+        <li><a href="#quem-somos">Quem somos</a></li>
         <li><a href="#foco">Nosso foco</a></li>
         <li><a href="#faq">Dúvidas</a></li>
       </ul>
+      <a class="btn btn-yellow btn-sm nav-cta" href="#contato">Fale conosco</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
+    <div class="mobile-menu glass glass-strong" id="menu-mobile" inert>
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#metodo">Como trabalhamos</a></li>
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#foco">Nosso foco</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+      </ul>
+      <a class="btn btn-yellow btn-block" href="#contato">Fale conosco</a>
+    </div>
   </header>
 
   <main>
@@ -57,7 +71,7 @@
             Marketing que funciona como <span class="hl">sistema.</span>
           </h1>
           <p class="hero-sub reveal">
-            Landing pages, tráfego de performance, CRM, automações e inteligência artificial conectados num único fluxo,
+            Landing pages, tráfego pago, CRM, automações e inteligência artificial conectados num único fluxo,
             para pequenas e médias empresas captarem, atenderem e converterem leads todos os dias.
           </p>
           <div class="hero-actions reveal">
@@ -67,19 +81,13 @@
           <ul class="hero-proof reveal">
             <li><svg viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1L2.7 15.5l1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z"/><path class="tick" d="M8 12.2l2.6 2.6L16.2 9"/></svg>Perfil verificado no Google</li>
             <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path class="tick" d="M12 6.5V12l3.5 2"/></svg>Atendimento 24 horas</li>
-            <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle class="tick" cx="12" cy="9.5" r="2.4"/></svg>Espírito Santo · todo o Brasil</li>
+            <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle class="tick" cx="12" cy="9.5" r="2.4"/></svg>Em todo Brasil</li>
           </ul>
         </div>
 
-        <!-- Visual: marca em vidro + eventos do sistema acontecendo -->
+        <!-- Visual: órbita dos serviços alimentando o núcleo de vendas (hero-orbit.js) -->
         <div class="hero-visual reveal" aria-hidden="true">
-          <div class="mark-glass glass glass-strong">
-            <img src="assets/cm-white.png" alt="">
-            <span class="mark-bar"></span>
-          </div>
-          <div class="event glass e1"><i class="ev-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><span><b>IA respondeu</b><small>Lead perguntou sobre horários</small></span></div>
-          <div class="event glass e2"><i class="ev-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5"/><rect x="16" y="4" width="5" height="7" rx="1.5"/></svg></i><span><b>Novo lead no CRM</b><small>Origem: Google Ads</small></span></div>
-          <div class="event glass e3"><i class="ev-ic yes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Venda registrada</b><small>Funil atualizado</small></span></div>
+          <canvas class="hero-orbit"></canvas>
         </div>
       </div>
 
@@ -174,12 +182,12 @@
               </div>
             </div>
             <div class="svc-body">
-              <h3><button class="svc-toggle" aria-expanded="false" aria-controls="svc-perf">Gestão de performance</button></h3>
+              <h3><button class="svc-toggle" aria-expanded="false" aria-controls="svc-perf">Tráfego pago</button></h3>
               <p class="svc-sub">Google e Meta Ads</p>
               <p class="svc-desc">Campanhas otimizadas por custo por lead e por venda, não por curtida.</p>
               <span class="svc-more" aria-hidden="true">Ver detalhes <i></i></span>
               <div class="svc-detail" id="svc-perf" hidden>
-                <p class="svc-lead">Planejamos, rodamos e otimizamos campanhas para trazer leads e seguidores qualificados. Toda decisão é tomada olhando quanto custa cada contato e cada venda, com rastreamento configurado de ponta a ponta.</p>
+                <p class="svc-lead">Planejamos, rodamos e otimizamos campanhas para trazer contatos qualificados. Toda decisão é tomada olhando quanto custa cada contato e cada venda, com rastreamento configurado de ponta a ponta.</p>
                 <div class="spec">
                   <div>
                     <h4>O que está incluso</h4>
@@ -194,7 +202,7 @@
                   </div>
                   <div>
                     <h4>Ideal para</h4>
-                    <p>Empresas que querem previsibilidade na entrada de contatos e crescimento de audiência qualificada.</p>
+                    <p>Empresas que querem previsibilidade na entrada de contatos e saber quanto custa cada venda.</p>
                     <h4>Ferramentas</h4>
                     <ul class="tags"><li>Google Ads</li><li>Meta Ads</li><li>GA4</li><li>Looker Studio</li></ul>
                   </div>
@@ -267,7 +275,7 @@
               </div>
             </div>
             <div class="svc-body">
-              <h3><button class="svc-toggle" aria-expanded="false" aria-controls="svc-auto">Automações de marketing e IA</button></h3>
+              <h3><button class="svc-toggle" aria-expanded="false" aria-controls="svc-auto">Automações de marketing</button></h3>
               <p class="svc-sub">Processos no automático</p>
               <p class="svc-desc">Follow-up, distribuição de leads e relatórios sem trabalho manual.</p>
               <span class="svc-more" aria-hidden="true">Ver detalhes <i></i></span>
@@ -454,6 +462,9 @@
       </div>
     </section>
 
+    <!-- ============ ESPAÇADOR ANIMADO ============ -->
+    <div class="divider" aria-hidden="true"><span class="divider-glow"></span><span class="divider-glow g2"></span></div>
+
     <!-- ============ FOCO ============ -->
     <section class="section focus" id="foco">
       <div class="container focus-grid">
@@ -486,6 +497,47 @@
       </div>
     </section>
 
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <header class="section-head reveal">
+          <h2 class="section-title">Dúvidas frequentes</h2>
+          <p class="section-sub">Não achou sua pergunta? Chame a gente no WhatsApp.</p>
+        </header>
+        <button class="faq-toggle btn btn-ghost glass reveal" type="button" aria-expanded="false" aria-controls="faq-list">
+          <span class="faq-toggle-label">Ver perguntas</span>
+          <span class="faq-count">5</span>
+          <i class="faq-chev" aria-hidden="true"></i>
+        </button>
+        <div class="faq-panel" id="faq-list" inert>
+          <div class="faq-inner">
+            <div class="faq">
+            <details class="glass" style="--i:0">
+              <summary>Atendem só empresas do Espírito Santo?</summary>
+              <p>Não. Somos do Espírito Santo, mas todo o trabalho pode ser feito à distância, para empresas de qualquer lugar do Brasil.</p>
+            </details>
+            <details class="glass" style="--i:1">
+              <summary>Preciso contratar todos os serviços juntos?</summary>
+              <p>Não. Você pode começar só com uma landing page ou só com o CRM. Na análise inicial indicamos por onde começar para ter retorno mais rápido.</p>
+            </details>
+            <details class="glass" style="--i:2">
+              <summary>Vocês usam o CRM que eu já tenho?</summary>
+              <p>Sim, sempre que possível. Integramos e organizamos a ferramenta que você já usa. Se não tiver nenhuma, indicamos a mais adequada ao seu tamanho e orçamento.</p>
+            </details>
+            <details class="glass" style="--i:3">
+              <summary>O bot de IA substitui meu atendimento?</summary>
+              <p>Ele cuida do primeiro contato, tira dúvidas comuns e qualifica o lead. Quando precisa de uma pessoa, transfere a conversa para sua equipe com o histórico completo.</p>
+            </details>
+            <details class="glass" style="--i:4">
+              <summary>O investimento em anúncios está incluso?</summary>
+              <p>Não. A verba de mídia é paga diretamente ao Google ou à Meta, na sua conta. Nós cobramos pela gestão e pela estrutura.</p>
+            </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ FORMULÁRIO (final) ============ -->
     <section class="section contact" id="contato">
       <div class="contact-glow" aria-hidden="true"></div>
@@ -502,7 +554,7 @@
 
         <form class="lead-form glass glass-strong reveal" novalidate>
           <div class="form-head">
-            <h3>Solicite um orçamento</h3>
+            <h3>Peça sua análise gratuita</h3>
             <p>Leva menos de um minuto.</p>
           </div>
           <label class="field">
@@ -540,37 +592,7 @@
         </form>
       </div>
     </section>
-    <!-- ============ FAQ ============ -->
-    <section class="section" id="faq">
-      <div class="container faq-grid">
-        <header class="section-head reveal">
-          <h2 class="section-title">Dúvidas frequentes</h2>
-          <p class="section-sub">Não achou sua pergunta? Chame a gente no WhatsApp.</p>
-        </header>
-        <div class="faq">
-          <details class="glass reveal">
-            <summary>Atendem só empresas do Espírito Santo?</summary>
-            <p>Não. Somos do Espírito Santo, mas todo o trabalho pode ser feito à distância, para empresas de qualquer lugar do Brasil.</p>
-          </details>
-          <details class="glass reveal">
-            <summary>Preciso contratar todos os serviços juntos?</summary>
-            <p>Não. Você pode começar só com uma landing page ou só com o CRM. Na análise inicial indicamos por onde começar para ter retorno mais rápido.</p>
-          </details>
-          <details class="glass reveal">
-            <summary>Vocês usam o CRM que eu já tenho?</summary>
-            <p>Sim, sempre que possível. Integramos e organizamos a ferramenta que você já usa. Se não tiver nenhuma, indicamos a mais adequada ao seu tamanho e orçamento.</p>
-          </details>
-          <details class="glass reveal">
-            <summary>O bot de IA substitui meu atendimento?</summary>
-            <p>Ele cuida do primeiro contato, tira dúvidas comuns e qualifica o lead. Quando precisa de uma pessoa, transfere a conversa para sua equipe com o histórico completo.</p>
-          </details>
-          <details class="glass reveal">
-            <summary>O investimento em anúncios está incluso?</summary>
-            <p>Não. A verba de mídia é paga diretamente ao Google ou à Meta, na sua conta. Nós cobramos pela gestão e pela estrutura.</p>
-          </details>
-        </div>
-      </div>
-    </section>
+
 
   </main>
 
@@ -581,9 +603,21 @@
       </div>
       <div>
         <h4>Serviços</h4>
-        <p>Landing pages · Performance</p>
-        <p>CRM · Automações</p>
-        <p>IA e bots · Apps</p>
+        <ul class="footer-links">
+          <li><a href="#servicos">Landing pages</a></li>
+          <li><a href="#servicos">Tráfego pago</a></li>
+          <li><a href="#servicos">CRM e automações</a></li>
+          <li><a href="#servicos">IA e bots · Apps</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul class="footer-links">
+          <li><a href="#metodo">Como trabalhamos</a></li>
+          <li><a href="#quem-somos">Quem somos</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+          <li><a href="#contato">Análise gratuita</a></li>
+        </ul>
       </div>
       <div>
         <h4>Contato</h4>
@@ -602,6 +636,7 @@
     <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>
   </a>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=13"></script>
+  <script src="hero-orbit.js?v=2"></script>
 </body>
 </html>

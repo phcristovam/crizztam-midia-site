@@ -91,7 +91,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   backdrop-filter: blur(28px) saturate(190%);
 }
 /* Refração real (Chromium) — ativada via JS em .lg-refract */
-.lg-refract .lead-form, .lg-refract .mark-glass {
+.lg-refract .lead-form {
   backdrop-filter: url(#lg-refract) blur(22px) saturate(190%);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -429,36 +429,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (min-width: 1025px) { .faq-grid .section-head { position: sticky; top: 120px; } }
 
 /* =========================================================
-   v2 — HERO VISUAL (marca em vidro + eventos)
+   v2 — HERO VISUAL (canvas da órbita: hero-orbit.js)
    ========================================================= */
 .hero-visual { position: relative; height: 500px; }
-.mark-glass {
-  position: absolute; left: 50%; top: 50%; width: 300px; height: 270px; margin: -135px 0 0 -150px;
-  border-radius: 56px; display: grid; place-items: center; align-content: center; gap: 26px;
-  animation: markFloat 9s ease-in-out infinite;
-}
-.mark-glass img { width: 150px; filter: drop-shadow(0 6px 20px rgba(0,0,0,.5)); }
-.mark-bar { width: 92px; height: 5px; border-radius: 4px; background: var(--yellow); box-shadow: 0 0 22px rgba(251,196,58,.8); }
-@keyframes markFloat { 50% { transform: translateY(-12px) rotate(-1.5deg); } }
-
-.event {
-  position: absolute; display: flex; align-items: center; gap: 12px;
-  padding: 12px 18px 12px 12px; border-radius: 18px; white-space: nowrap;
-  animation: evFloat 7s ease-in-out infinite;
-}
-.event b { display: block; font: 700 14px var(--f-display); font-variation-settings: "wdth" 106; line-height: 1.2; }
-.event small { display: block; font-size: 12px; color: var(--muted); line-height: 1.3; }
-.ev-ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: rgba(0,0,0,.5); border: 1px solid var(--line-2); flex: none; animation: evPing 6s infinite; }
-.ev-ic svg { width: 18px; height: 18px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.ev-ic.yes { background: var(--yellow); border-color: var(--yellow); }
-.ev-ic.yes svg { stroke: #000; stroke-width: 2.6; }
-.e1 { left: -4%; top: 8%; }
-.e2 { right: -6%; top: 64%; animation-delay: -2.4s; }
-.e2 .ev-ic { animation-delay: 2s; }
-.e3 { left: -2%; bottom: 2%; animation-delay: -4.6s; }
-.e3 .ev-ic { animation-delay: 4s; }
+.hero-orbit { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 @keyframes evFloat { 50% { transform: translateY(-10px); } }
-@keyframes evPing { 0%, 30%, 100% { box-shadow: 0 0 0 0 rgba(251,196,58,0); } 8% { box-shadow: 0 0 0 5px rgba(251,196,58,.25), 0 0 24px rgba(251,196,58,.5); border-color: var(--yellow); } }
 
 /* =========================================================
    v2 — SERVIÇOS: cards com foto que expandem
@@ -566,9 +541,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 760px) {
   .hero-visual { height: 360px; }
-  .mark-glass { width: 220px; height: 200px; margin: -100px 0 0 -110px; border-radius: 42px; }
-  .mark-glass img { width: 110px; }
-  .e1 { left: 0; top: 2%; } .e2 { display: none; } .e3 { right: 0; left: auto; bottom: 2%; }
   .svc-grid { grid-template-columns: 1fr; }
   .svc { aspect-ratio: 1 / 1.05; }
   .svc.open { grid-template-columns: 1fr; }
@@ -831,3 +803,162 @@ video.svc-img { display: block; background: #0a0a0a; }
   animation: dividerRun 6s cubic-bezier(.65,0,.35,1) infinite; }
 .divider-glow.g2 { width: 120px; opacity: .5; animation-delay: -3s; animation-duration: 6s; animation-direction: reverse; }
 @keyframes dividerRun { 0% { left: -220px; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+
+/* =========================================================
+   v16 — seção "Estrutura, não postagem." centralizada
+   ========================================================= */
+.focus-grid { grid-template-columns: 1fr; gap: 48px; justify-items: center; text-align: center; }
+.focus-copy { max-width: 960px; }
+@media (min-width: 900px) { .focus-copy .section-title { white-space: nowrap; } }
+.focus-copy .section-title::after { margin-inline: auto; transform-origin: center; }
+.focus-copy .section-sub { margin-inline: auto; }
+.focus .compare { width: min(860px, 100%); text-align: left; }
+.focus .compare-col { padding: 36px 40px; }
+@media (max-width: 760px) {
+  .focus .compare-col { padding: 26px 24px; }
+}
+
+/* =========================================================
+   v17 — FAQ recolhido atrás de um botão
+   ========================================================= */
+.faq-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+#faq .section-head { position: static; margin-bottom: 34px; }
+#faq .section-title::after { margin-inline: auto; transform-origin: center; }
+#faq .section-sub { margin-inline: auto; }
+
+.faq-toggle { gap: 12px; padding: 14px 18px 14px 24px; }
+.faq-count {
+  min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px;
+  display: grid; place-items: center; font-size: 12px; font-weight: 800;
+  background: rgba(251,196,58,.14); color: var(--yellow);
+}
+.faq-chev {
+  width: 30px; height: 30px; border-radius: 50%; flex: none;
+  background: rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBC43A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/15px no-repeat;
+  transition: transform .5s var(--ease), background-color .3s;
+}
+.faq-toggle[aria-expanded="true"] .faq-chev { transform: rotate(180deg); background-color: rgba(251,196,58,.14); }
+
+.faq-panel {
+  display: grid; grid-template-rows: 0fr; width: min(820px, 100%); text-align: left;
+  transition: grid-template-rows .65s var(--ease), margin-top .65s var(--ease);
+}
+.faq-panel.open { grid-template-rows: 1fr; margin-top: 30px; }
+.faq-inner { min-height: 0; overflow: hidden; }
+.faq-panel .faq { padding: 4px 4px 28px; }
+.faq-panel .faq details {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+}
+.faq-panel.open .faq details { opacity: 1; transform: none; transition-delay: calc(.12s + var(--i, 0) * .06s); }
+@media (prefers-reduced-motion: reduce) {
+  .faq-panel, .faq-panel .faq details, .faq-chev { transition: none; }
+}
+
+/* =========================================================
+   v18 — correção: "Quem somos" quebrava no celular/tablet
+   (a regra de 2 colunas da linha ~678 anulava a versão empilhada
+   e alargava a página para 528px num celular de 390px)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .about-visual { max-width: 360px; width: 100%; margin-inline: auto; }
+}
+
+/* v18 — correção: menu do topo quebrava em 2 linhas no tablet (~768px) */
+.nav-links a, .brand-name { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 940px) {
+  .brand { gap: 8px; }
+  .brand-name { font-size: 13px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 8px 9px; font-size: 13px; }
+}
+
+/* =========================================================
+   v19 — RESPONSIVO: menu do celular, botão de contato no topo,
+   ajustes finos de 320px a 1920px
+   ========================================================= */
+/* Header */
+.nav-links { margin-left: auto; }
+.nav-cta { flex: none; }
+.nav-toggle {
+  display: none; position: relative; flex: none; width: 44px; height: 44px; margin-left: auto;
+  border-radius: 12px; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); cursor: pointer;
+}
+.nav-toggle span {
+  position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 2px; background: var(--text);
+  transition: top .35s var(--ease), transform .35s var(--ease), opacity .2s;
+}
+.nav-toggle span:nth-child(1) { top: 15px; }
+.nav-toggle span:nth-child(2) { top: 21px; }
+.nav-toggle span:nth-child(3) { top: 27px; }
+.menu-open .nav-toggle span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
+.menu-open .nav-toggle span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+.mobile-menu { display: none; }
+
+@media (min-width: 981px) and (max-width: 1180px) {
+  .nav { gap: 18px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 8px 10px; font-size: 13.5px; }
+}
+@media (max-width: 980px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .nav-cta { margin-left: auto; }
+  .nav-cta + .nav-toggle { margin-left: 0; }
+  .menu-open .nav { background: linear-gradient(160deg, rgba(20,20,20,.9), rgba(10,10,10,.85)); }
+  .mobile-menu {
+    display: block; position: absolute; left: 0; right: 0; top: calc(100% + 10px);
+    width: min(var(--container), 100% - 32px); margin-inline: auto; padding: 10px; border-radius: 22px;
+    background: rgba(12,12,12,.94);
+    opacity: 0; visibility: hidden; transform: translateY(-10px) scale(.98); transform-origin: top;
+    transition: opacity .3s, transform .4s var(--ease), visibility 0s .4s;
+  }
+  .menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .4s var(--ease), visibility 0s; }
+  .mobile-menu ul { display: grid; gap: 2px; margin-bottom: 10px; }
+  .mobile-menu li a { display: block; padding: 14px 16px; border-radius: 12px; font-size: 16px; font-weight: 700; color: var(--text); }
+  .mobile-menu li a:hover, .mobile-menu li a:focus-visible { background: rgba(255,255,255,.06); color: var(--yellow); }
+}
+@media (max-width: 520px) {
+  .nav-cta { display: none; }
+  .nav-toggle, .nav-cta + .nav-toggle { margin-left: auto; }
+}
+
+/* Hero */
+@media (max-width: 760px) {
+  .hero-actions .btn { flex: 1 1 auto; }
+  .hero-proof { gap: 10px 18px; }
+}
+@media (max-width: 380px) {
+  .btn-lg { --pad: 16px 20px; font-size: 15px; }
+  .hero-actions .btn { width: 100%; }
+  .kicker { font-size: 12px; }
+}
+
+/* FAQ agora vem antes do formulário */
+#faq { padding-top: 30px; padding-bottom: 40px; }
+
+/* Rodapé */
+.footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+.footer-links li { margin-bottom: 8px; }
+.footer-links a { font-size: 14.5px; color: var(--muted); transition: color .2s; }
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .footer { padding-bottom: 100px; } /* espaço para o botão flutuante do WhatsApp */
+  .footer-brand img { width: 160px; margin: -24px 0 0 -20px; }
+}
+@media (max-width: 520px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* Telas muito pequenas */
+@media (max-width: 360px) {
+  .container { width: min(var(--container), 100% - 24px); }
+  .nav { width: calc(100% - 20px); }
+  .brand-name { font-size: 13px; letter-spacing: .1em; }
+  .svc-body { padding: 18px 16px 16px; }
+  .lead-form { padding: 18px; }
+}
