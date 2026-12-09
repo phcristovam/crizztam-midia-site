@@ -26,4 +26,9 @@ Ainda não grava os contatos em nenhum lugar; o envio depende de o visitante con
 
 ## Status
 
-Em desenvolvimento. Ainda não publicado.
+No ar.
+
+- **Principal (Vercel):** https://crizztam-midia.vercel.app (publica sozinho a cada push na `main`)
+- **Cópia (GitHub Pages):** https://phcristovam.github.io/crizztam-midia-site/ (aponta o Google para a Vercel via canonical)
+
+Ao comprar o domínio: adicionar na Vercel (Settings > Domains) e trocar `crizztam-midia.vercel.app` por ele em `index.html`, `sitemap.xml`, `robots.txt` e `llms.txt`.
