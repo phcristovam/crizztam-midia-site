@@ -1,0 +1,25 @@
+# Crizztam Mídia
+
+> Agência de marketing de performance para pequenas e médias empresas no Brasil. Conecta landing pages, tráfego pago (Google e Meta Ads), CRM, automações de marketing e inteligência artificial num único fluxo, para captar, atender e converter leads. Fundada por Pedro Cristovam. Sede no Espírito Santo, atendimento remoto em todo o Brasil.
+
+## Serviços
+- Landing pages: páginas rápidas focadas em conversão, integradas ao CRM, GA4, Pixel da Meta e Tag Manager.
+- Tráfego pago: campanhas no Google Ads e Meta Ads otimizadas por custo por lead e por venda.
+- IA e bots de conversação: assistentes no WhatsApp e no site que respondem, qualificam, agendam e passam para a equipe.
+- Automações de marketing: follow-up, distribuição de leads, integrações e relatórios automáticos.
+- CRM estruturado: implantação e integração (RD Station CRM, Kommo, HubSpot, Pipedrive), funil e painéis.
+- Aplicações e apps sob medida: sistemas internos, portais e apps web.
+
+## O que não fazemos
+- Gestão de redes sociais, calendário de postagens e criação de conteúdo para feed.
+
+## Como trabalhamos
+1. Análise do negócio e de onde os leads se perdem.
+2. Arquitetura do fluxo: anúncio, página, atendimento, CRM e acompanhamento.
+3. Implementação com rastreamento desde o primeiro dia.
+4. Tração e ajuste contínuo com base em dados.
+
+## Contato
+- Site: https://phcristovam.github.io/crizztam-midia-site/
+- WhatsApp: +55 27 98178-6015 (https://wa.me/5527981786015)
+- Análise gratuita: https://phcristovam.github.io/crizztam-midia-site/#contato

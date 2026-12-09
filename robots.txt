@@ -1,0 +1,7 @@
+# Crizztam Mídia
+# Observação: no endereço do GitHub Pages (subpasta) os robôs leem o robots.txt da raiz
+# do domínio. Este arquivo passa a valer quando o site estiver num domínio próprio.
+User-agent: *
+Allow: /
+
+Sitemap: https://phcristovam.github.io/crizztam-midia-site/sitemap.xml

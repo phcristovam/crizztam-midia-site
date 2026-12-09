@@ -4,6 +4,9 @@
    Cliques soltos chegam de fora e são capturados pelo sistema.
    Canvas puro, sem dependências. Pausa fora da tela, respeita
    "reduzir movimento", independe da taxa de quadros.
+   Desempenho: brilhos, marcações e pílulas são pré-desenhados
+   (sprites); no celular roda a 30 quadros/s; só começa depois
+   que a página terminou de carregar.
 ========================================================= */
 (() => {
   const canvas = document.querySelector('.hero-orbit');
@@ -24,6 +27,8 @@
   const FB = 'Manrope, system-ui, sans-serif';
   const FD = 'Archivo, system-ui, sans-serif';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lowPower = window.matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
+  const FRAME_MS = lowPower ? 1000 / 30 : 0; // celular: 30 quadros/s bastam e poupam bateria
 
   /* ---------- Ícones (mesmos traços do fluxo do site) ---------- */
   const ICONS = {
@@ -42,7 +47,9 @@
 
   /* ---------- Estado ---------- */
   let w = 0, h = 0, cx = 0, cy = 0, Ro = 0, Ri = 0, Rc = 0, pillScale = 1;
-  let time = 0, intro = 0, spin = 0, last = 0, raf = 0, inView = true;
+  let time = 0, intro = 0, spin = 0, last = 0, raf = 0, inView = true, ready = false, DPR = 1;
+  let glowSprite = null, tickSprite = null, tickSize = 0;
+  const pillCache = new Map();
   const BASE_PITCH = .82, BASE_ROLL = -.14;
   const cam = { pitch: BASE_PITCH, roll: BASE_ROLL };
   const pointer = { x: 0, y: 0, active: false };
@@ -57,7 +64,7 @@
   function setup() {
     const r = canvas.getBoundingClientRect();
     if (r.width < 10 || r.height < 10) return false;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = DPR = Math.min(window.devicePixelRatio || 1, lowPower ? 1.5 : 2);
     w = r.width; h = r.height;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -67,7 +74,8 @@
     Ro = Math.min(w * .4, w / 2 - 74 * pillScale, h * .42);
     Ri = Ro * .66;
     Rc = Math.min(w, h) * .082;
-    if (!leads.length) for (let i = 0; i < 34; i++) leads.push(spawnLead({}, true));
+    if (!leads.length) for (let i = 0; i < (lowPower ? 20 : 34); i++) leads.push(spawnLead({}, true));
+    buildSprites();
     return true;
   }
 
@@ -83,32 +91,79 @@
   }
 
   /* ---------- Primitivas ---------- */
+  /* brilho amarelo: um degradê desenhado uma vez e reaproveitado */
   function glow(x, y, r, c, a) {
-    if (a <= 0 || r <= 0) return;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, rgba(c, a)); g.addColorStop(1, rgba(c, 0));
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    if (a <= .004 || r <= 0 || !glowSprite) return;
+    const prev = ctx.globalAlpha;
+    ctx.globalAlpha = prev * Math.min(1, a);
+    ctx.drawImage(glowSprite, x - r, y - r, r * 2, r * 2);
+    ctx.globalAlpha = prev;
   }
-  function roundRect(x, y, ww, hh, r) {
-    ctx.beginPath();
-    if (ctx.roundRect) { ctx.roundRect(x, y, ww, hh, r); return; }
-    ctx.moveTo(x + r, y); ctx.arcTo(x + ww, y, x + ww, y + hh, r); ctx.arcTo(x + ww, y + hh, x, y + hh, r);
-    ctx.arcTo(x, y + hh, x, y, r); ctx.arcTo(x, y, x + ww, y, r); ctx.closePath();
+  function roundRect(g, x, y, ww, hh, r) {
+    g.beginPath();
+    if (g.roundRect) { g.roundRect(x, y, ww, hh, r); return; }
+    g.moveTo(x + r, y); g.arcTo(x + ww, y, x + ww, y + hh, r); g.arcTo(x + ww, y + hh, x, y + hh, r);
+    g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + ww, y, r); g.closePath();
+  }
+
+  /* ---------- Sprites (pré-desenhos) ---------- */
+  function buildSprites() {
+    // brilho
+    const gs = document.createElement('canvas'); gs.width = gs.height = 128;
+    const gg = gs.getContext('2d'), gr = gg.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, rgba(Y, 1)); gr.addColorStop(1, rgba(Y, 0));
+    gg.fillStyle = gr; gg.fillRect(0, 0, 128, 128);
+    glowSprite = gs;
+    // marcações em volta do núcleo
+    const r0 = Rc * 1.62;
+    tickSize = Math.ceil((r0 + 8) * 2);
+    const ts = document.createElement('canvas'); ts.width = ts.height = Math.ceil(tickSize * DPR);
+    const tg = ts.getContext('2d'); tg.scale(DPR, DPR); tg.translate(tickSize / 2, tickSize / 2);
+    for (let i = 0; i < 72; i++) {
+      const ang = i / 72 * TAU, long = i % 6 === 0, r1 = r0 + (long ? 6 : 3);
+      tg.strokeStyle = rgba(Y, long ? .5 : .2); tg.lineWidth = long ? 1.3 : 1;
+      tg.beginPath(); tg.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0); tg.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1); tg.stroke();
+    }
+    tickSprite = ts;
+    buildPills();
+  }
+  function buildPills() {
+    pillCache.clear();
+    const sc = pillScale * 1.18 * DPR; // maior escala que a pílula atinge na frente
+    nodes.forEach((n) => {
+      const c = document.createElement('canvas'), g = c.getContext('2d');
+      g.font = `700 12.5px ${FB}`;
+      const pw = g.measureText(n.name).width + 50, ph = 34, pad = 2;
+      c.width = Math.ceil((pw + pad * 2) * sc); c.height = Math.ceil((ph + pad * 2) * sc);
+      g.scale(sc, sc); g.translate(pw / 2 + pad, ph / 2 + pad);
+      paintPill(g, n, 0);
+      pillCache.set(n, { c, w: pw + pad * 2, h: ph + pad * 2 });
+    });
   }
 
   /* Anel: só a metade de trás ou da frente, com um feixe de luz percorrendo */
   function drawRing(r, pitch, roll, front, alpha, scanA) {
-    const N = 120;
-    for (let i = 0; i < N; i++) {
-      const a0 = i / N * TAU, a1 = (i + 1) / N * TAU;
-      if ((Math.sin((a0 + a1) / 2) >= 0) !== front) continue;
+    const N = 72;
+    ctx.beginPath();
+    let open = false;
+    for (let i = 0; i <= N; i++) {
+      const a = i / N * TAU;
+      if ((Math.sin(a) >= 0) !== front) { open = false; continue; }
+      const p = proj(r, a, pitch, roll);
+      if (open) ctx.lineTo(p.x, p.y); else { ctx.moveTo(p.x, p.y); open = true; }
+    }
+    ctx.strokeStyle = `rgba(255,255,255,${(alpha * (front ? .85 : .5)).toFixed(3)})`;
+    ctx.lineWidth = 1; ctx.stroke();
+    // feixe: só os segmentos perto dele
+    const SEG = .06;
+    for (let j = -15; j < 15; j++) {
+      const a0 = scanA + j * SEG, a1 = a0 + SEG, mid = (a0 + a1) / 2;
+      if ((Math.sin(mid) >= 0) !== front) continue;
+      const beam = Math.pow(clamp(1 - Math.abs(mid - scanA) / .9, 0, 1), 2);
+      if (beam < .02) continue;
       const p0 = proj(r, a0, pitch, roll), p1 = proj(r, a1, pitch, roll);
       const depth = (p0.d + 1) / 2;
-      const dd = ((a0 - scanA) % TAU + TAU) % TAU;
-      const dist = Math.min(dd, TAU - dd);
-      const beam = Math.pow(clamp(1 - dist / .9, 0, 1), 2);
-      const base = alpha * (.35 + depth * .65);
-      ctx.strokeStyle = rgba(mix(WH, Y, Math.min(1, beam * 1.5)), base + beam * .7 * (.4 + depth * .6));
+      ctx.strokeStyle = rgba(mix(WH, Y, Math.min(1, beam * 1.5)), alpha * (.35 + depth * .65) + beam * .7 * (.4 + depth * .6));
       ctx.lineWidth = 1 + beam * 1.2;
       ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
     }
@@ -124,41 +179,41 @@
     y: (1 - t) * (1 - t) * c.y0 + 2 * (1 - t) * t * c.qy + t * t * cy
   });
 
-  /* Pílula de serviço com ícone */
+  /* Pílula de serviço com ícone (desenhada centrada na origem do contexto g) */
+  function paintPill(g, n, f) {
+    g.font = `700 12.5px ${FB}`;
+    const tw = g.measureText(n.name).width;
+    const pw = tw + 50, ph = 34, x = -pw / 2, y = -ph / 2;
+    if (f > .01 && g === ctx) glow(0, 0, pw * .62, Y, .4 * f);
+    const bgG = g.createLinearGradient(0, y, 0, y + ph);
+    bgG.addColorStop(0, 'rgba(38,35,28,.95)'); bgG.addColorStop(1, 'rgba(9,9,9,.95)');
+    roundRect(g, x, y, pw, ph, 17); g.fillStyle = bgG; g.fill();
+    const bd = g.createLinearGradient(x, y, x + pw, y + ph);
+    bd.addColorStop(0, rgba(Y, .45 + .55 * f)); bd.addColorStop(.55, 'rgba(255,255,255,.07)'); bd.addColorStop(1, rgba(Y, .18 + .6 * f));
+    g.strokeStyle = bd; g.lineWidth = 1; g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.16)';
+    g.beginPath(); g.moveTo(x + 16, y + .6); g.lineTo(x + pw - 16, y + .6); g.stroke();
+    // selo do ícone (acende quando o serviço envia dados)
+    const bx = x + 17.5;
+    g.beginPath(); g.arc(bx, 0, 12, 0, TAU);
+    g.fillStyle = f > .02 ? rgba(mix([60, 48, 18], Y, f), 1) : 'rgba(251,196,58,.13)'; g.fill();
+    g.save(); g.translate(bx - 7.2, -7.2); g.scale(.6, .6);
+    g.strokeStyle = f > .5 ? '#111' : rgba(Y, 1); g.lineWidth = 2.2; g.lineCap = 'round'; g.lineJoin = 'round';
+    PATHS[n.icon].forEach((pp) => g.stroke(pp));
+    g.restore();
+    g.fillStyle = '#f3f3f1'; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText(n.name, x + 36, .5);
+  }
   function drawPill(n, p, a) {
     if (a <= 0) return;
     const k = (p.d + 1) / 2;
     const s = pillScale * p.s * (.86 + .14 * k);
     const al = a * (.42 + .58 * k);
-    const f = n.flash;
     ctx.save();
     ctx.translate(p.x, p.y); ctx.scale(s, s); ctx.globalAlpha = al;
-    ctx.font = `700 12.5px ${FB}`;
-    const tw = ctx.measureText(n.name).width;
-    const pw = tw + 50, ph = 34, x = -pw / 2, y = -ph / 2;
-
-    if (f > .01) glow(0, 0, pw * .62, Y, .4 * f);
-
-    const g = ctx.createLinearGradient(0, y, 0, y + ph);
-    g.addColorStop(0, 'rgba(38,35,28,.95)'); g.addColorStop(1, 'rgba(9,9,9,.95)');
-    roundRect(x, y, pw, ph, 17); ctx.fillStyle = g; ctx.fill();
-    const bg = ctx.createLinearGradient(x, y, x + pw, y + ph);
-    bg.addColorStop(0, rgba(Y, .45 + .55 * f)); bg.addColorStop(.55, 'rgba(255,255,255,.07)'); bg.addColorStop(1, rgba(Y, .18 + .6 * f));
-    ctx.strokeStyle = bg; ctx.lineWidth = 1; ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,.16)';
-    ctx.beginPath(); ctx.moveTo(x + 16, y + .6); ctx.lineTo(x + pw - 16, y + .6); ctx.stroke();
-
-    // selo do ícone (acende quando o serviço envia dados)
-    const bx = x + 17.5;
-    ctx.beginPath(); ctx.arc(bx, 0, 12, 0, TAU);
-    ctx.fillStyle = f > .02 ? rgba(mix([60, 48, 18], Y, f), 1) : 'rgba(251,196,58,.13)'; ctx.fill();
-    ctx.save(); ctx.translate(bx - 7.2, -7.2); ctx.scale(.6, .6);
-    ctx.strokeStyle = f > .5 ? '#111' : rgba(Y, 1); ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    PATHS[n.icon].forEach((pp) => ctx.stroke(pp));
-    ctx.restore();
-
-    ctx.fillStyle = '#f3f3f1'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText(n.name, x + 36, .5);
+    const cached = pillCache.get(n);
+    if (n.flash > .01 || !cached) paintPill(ctx, n, n.flash);
+    else ctx.drawImage(cached.c, -cached.w / 2, -cached.h / 2, cached.w, cached.h);
     ctx.restore();
   }
 
@@ -170,14 +225,12 @@
     const al = clamp(a, 0, 1);
     glow(cx, cy, R * 4.4, Y, (.17 + .16 * b) * al);
 
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(time * .12);
-    for (let i = 0; i < 72; i++) {
-      const ang = i / 72 * TAU, long = i % 6 === 0;
-      const r0 = R * 1.62, r1 = r0 + (long ? 6 : 3);
-      ctx.strokeStyle = rgba(Y, (long ? .5 : .2) * al); ctx.lineWidth = long ? 1.3 : 1;
-      ctx.beginPath(); ctx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0); ctx.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1); ctx.stroke();
+    if (tickSprite) {
+      const k = R / Rc;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(time * .12); ctx.scale(k, k); ctx.globalAlpha = al;
+      ctx.drawImage(tickSprite, -tickSize / 2, -tickSize / 2, tickSize, tickSize);
+      ctx.restore();
     }
-    ctx.restore();
 
     const g = ctx.createRadialGradient(cx - R * .38, cy - R * .45, R * .05, cx, cy, R * 1.02);
     g.addColorStop(0, rgba(YH, al)); g.addColorStop(.45, rgba(Y, al)); g.addColorStop(.85, rgba(YD, al)); g.addColorStop(1, rgba([120, 78, 0], al));
@@ -327,28 +380,34 @@
 
   /* ---------- Loop ---------- */
   function loop(now) {
-    if (!last) last = now;
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
-    step(dt); render();
     raf = requestAnimationFrame(loop);
+    if (!last) last = now;
+    const el = now - last;
+    if (FRAME_MS && el < FRAME_MS - 2) return;
+    const dt = Math.min(.05, el / 1000); last = now;
+    step(dt); render();
   }
-  function play() { if (!raf && !reduce && inView && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } }
+  function play() { if (ready && !raf && !reduce && inView && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } }
   function pause() { cancelAnimationFrame(raf); raf = 0; }
   function still() { intro = 1; spin = .35; time = 2; render(); }
 
   if (!setup()) return;
-  if (reduce) still(); else play();
+  // só começa depois que a página carregou, para não disputar o processador com o primeiro desenho
+  const begin = () => { ready = true; if (reduce) still(); else play(); };
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+  const kick = () => idle(begin, { timeout: 1500 });
+  if (document.readyState === 'complete') kick(); else addEventListener('load', kick, { once: true });
 
   // pausa quando sai da tela ou quando a aba fica em segundo plano
   new IntersectionObserver(([en]) => { inView = en.isIntersecting; inView ? play() : pause(); }).observe(canvas);
   document.addEventListener('visibilitychange', () => (document.hidden ? pause() : play()));
 
   if ('ResizeObserver' in window) {
-    new ResizeObserver(() => { if (setup() && !raf) (reduce ? still() : render()); }).observe(canvas);
+    new ResizeObserver(() => { if (setup() && !raf && ready) (reduce ? still() : render()); }).observe(canvas);
   } else {
     window.addEventListener('resize', () => { if (setup() && !raf) render(); });
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!raf) (reduce ? still() : render()); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildPills(); if (!raf && ready) (reduce ? still() : render()); });
 
   // parallax 3D: só com mouse de verdade (no celular, balanço automático)
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {

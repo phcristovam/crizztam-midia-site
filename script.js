@@ -246,3 +246,20 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
   matchMedia('(min-width: 981px)').addEventListener('change', (m) => { if (m.matches) set(false); });
 })();
+
+/* ---------- Desempenho: pausa animações que estão fora da tela ---------- */
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll('.hero-bg, .flow, .svc, .divider, .about-visual, .contact-glow');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const off = !e.isIntersecting;
+      e.target.classList.toggle('anim-off', off);
+      e.target.querySelectorAll('svg').forEach((svg) => {
+        if (!svg.pauseAnimations) return;
+        if (off) svg.pauseAnimations(); else svg.unpauseAnimations();
+      });
+    });
+  }, { rootMargin: '120px 0px' });
+  targets.forEach((t) => io.observe(t));
+})();

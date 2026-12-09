@@ -2,13 +2,25 @@
    Crizztam Mídia — esboço v1
    Paleta da logo: preto puro, branco, amarelo #FBC43A
    ========================================================= */
+/* Fontes hospedadas no próprio site (licença OFL em assets/fonts) */
+@font-face {
+  font-family: "Archivo"; font-style: normal; font-display: swap;
+  font-weight: 500 900; font-stretch: 100% 120%;
+  src: url("assets/fonts/archivo.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope"; font-style: normal; font-display: swap;
+  font-weight: 200 800;
+  src: url("assets/fonts/manrope.woff2") format("woff2");
+}
+
 :root {
   --black: #000;
   --ink: #050505;
   --white: #fff;
   --text: #f3f3f1;
   --muted: #a3a3a0;
-  --dim: #6c6c69;
+  --dim: #8b8b86;
   --yellow: #FBC43A;
   --yellow-hi: #FFD866;
   --yellow-deep: #E0A615;
@@ -386,9 +398,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* =========================================================
    REVEAL
    ========================================================= */
-.reveal { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: var(--d, 0s); }
-.reveal.in { opacity: 1; transform: none; filter: none; }
-.hero-title.reveal { filter: none; transform: none; opacity: 1; }
+.js .reveal { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; filter: none; }
+.js .hero-title.reveal { filter: none; transform: none; opacity: 1; }
 
 /* =========================================================
    RESPONSIVO
@@ -422,7 +434,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .reveal { opacity: 1; transform: none; filter: none; }
+  .js .reveal { opacity: 1; transform: none; filter: none; }
 }
 
 /* ajustes pós-revisão */
@@ -718,7 +730,7 @@ video.svc-img { display: block; background: #0a0a0a; }
 /* IA */
 .art-ia .a-chat { position: absolute; left: 26px; right: 26px; top: 0; bottom: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
 .a-head { display: flex; align-items: center; gap: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
-.a-head i { width: 22px; height: 22px; border-radius: 7px; background: var(--yellow) url(assets/cm-black.png) center/14px no-repeat; }
+.a-head i { width: 22px; height: 22px; border-radius: 7px; background: var(--yellow) url(assets/cm-black-56.png) center/14px no-repeat; }
 .a-head b { display: block; font: 700 11px var(--f-display); line-height: 1.2; }
 .a-head small { display: block; font-size: 9px; color: var(--yellow); line-height: 1.2; }
 .a-m { max-width: 80%; padding: 7px 10px; border-radius: 12px; font-size: 10.5px; line-height: 1.35; margin: 0; }
@@ -962,3 +974,25 @@ video.svc-img { display: block; background: #0a0a0a; }
   .svc-body { padding: 18px 16px 16px; }
   .lead-form { padding: 18px; }
 }
+
+/* =========================================================
+   v20 — DESEMPENHO: animações só com transform (não recalculam
+   a página), pausa do que está fora da tela, contraste
+   ========================================================= */
+/* luz do espaçador: anda com transform em vez de "left" */
+.divider-glow { left: 0; will-change: transform; animation-name: dividerRunT; }
+@keyframes dividerRunT {
+  0% { transform: translateX(-220px); opacity: 0; }
+  12%, 88% { opacity: 1; }
+  100% { transform: translateX(min(1200px, calc(100vw - 48px))); opacity: 0; }
+}
+/* pulso do fluxo do lead (a trilha tem 80% da largura do container) */
+.flow-pulse { left: 0; will-change: transform; animation-name: pulseT; }
+@keyframes pulseT {
+  0% { transform: translateX(-70px); opacity: 0; }
+  10%, 90% { opacity: 1; }
+  100% { transform: translateX(calc(min(1200px, calc(100vw - 48px)) * .8)); opacity: 0; }
+}
+/* blocos fora da tela ficam com as animações pausadas (script.js) */
+.anim-off, .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
+.footer-bottom { color: var(--muted); }
