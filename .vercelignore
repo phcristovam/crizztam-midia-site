@@ -1,0 +1,8 @@
+sketches/
+assets/raw/
+assets/sheet.jpg
+*.bak.html
+README.md
+.git/
+.env*
+.vercel/

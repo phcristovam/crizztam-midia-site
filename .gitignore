@@ -7,3 +7,7 @@ Thumbs.db
 
 # rascunhos de comparação (não publicar)
 sketches/
+
+# Vercel (ligação local e token)
+.vercel
+.env*

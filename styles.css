@@ -1018,3 +1018,22 @@ main > section:not(.hero), .site-footer, footer {
 }
 /* ao navegar por link interno, monta tudo para a rolagem parar no lugar certo */
 .cv-full main > section, .cv-full footer { content-visibility: visible; }
+
+/* =========================================================
+   v23 — AJUSTES RESPONSIVOS FINAIS
+   ========================================================= */
+/* botão flutuante do WhatsApp só aparece depois do topo (não cobre o hero) */
+.wa-float { transition: opacity .35s var(--ease), transform .35s var(--ease), visibility 0s linear 0s; }
+.js .wa-float.wa-hide { opacity: 0; visibility: hidden; transform: translateY(14px) scale(.9); pointer-events: none; transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s linear .3s; }
+
+/* celular: menos vão entre seções */
+@media (max-width: 600px) {
+  main > section:not(.hero):not(#faq) { padding-top: 64px; padding-bottom: 64px; }
+  #contato { padding-bottom: 72px; }
+}
+
+/* telas de toque: áreas de toque com no mínimo 44px */
+@media (pointer: coarse) {
+  .nav-cta { min-height: 44px; padding-inline: 18px; }
+  .svc-toggle { min-height: 44px; padding-block: 10px; }
+}

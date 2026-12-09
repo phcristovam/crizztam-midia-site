@@ -20,6 +20,6 @@
 4. Tração e ajuste contínuo com base em dados.
 
 ## Contato
-- Site: https://phcristovam.github.io/crizztam-midia-site/
+- Site: https://crizztam-midia.vercel.app/
 - WhatsApp: +55 27 98178-6015 (https://wa.me/5527981786015)
-- Análise gratuita: https://phcristovam.github.io/crizztam-midia-site/#contato
+- Análise gratuita: https://crizztam-midia.vercel.app/#contato

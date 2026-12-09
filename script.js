@@ -287,3 +287,14 @@
   if (location.hash) full();
   addEventListener('hashchange', full);
 })();
+
+/* ---------- WhatsApp flutuante: escondido no topo da página (não cobre o hero) ---------- */
+(() => {
+  const wa = document.querySelector('.wa-float');
+  if (!wa) return;
+  let ticking = false;
+  const update = () => { ticking = false; wa.classList.toggle('wa-hide', scrollY < innerHeight * 0.6); };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update, { passive: true });
+  update();
+})();
