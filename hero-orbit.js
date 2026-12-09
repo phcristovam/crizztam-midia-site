@@ -48,7 +48,7 @@
   /* ---------- Estado ---------- */
   let w = 0, h = 0, cx = 0, cy = 0, Ro = 0, Ri = 0, Rc = 0, pillScale = 1;
   let time = 0, intro = 0, spin = 0, last = 0, raf = 0, inView = true, ready = false, DPR = 1;
-  let glowSprite = null, tickSprite = null, tickSize = 0;
+  let glowSprite = null, tickSprite = null, tickSize = 0, coreSprite = null, coreSize = 0;
   const pillCache = new Map();
   const BASE_PITCH = .82, BASE_ROLL = -.14;
   const cam = { pitch: BASE_PITCH, roll: BASE_ROLL };
@@ -64,7 +64,7 @@
   function setup() {
     const r = canvas.getBoundingClientRect();
     if (r.width < 10 || r.height < 10) return false;
-    const dpr = DPR = Math.min(window.devicePixelRatio || 1, lowPower ? 1.5 : 2);
+    const dpr = DPR = Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 2);
     w = r.width; h = r.height;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -125,6 +125,7 @@
       tg.beginPath(); tg.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0); tg.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1); tg.stroke();
     }
     tickSprite = ts;
+    buildCore();
     buildPills();
   }
   function buildPills() {
@@ -217,6 +218,34 @@
     ctx.restore();
   }
 
+  /* esfera do núcleo (com reflexo e texto) desenhada uma vez */
+  function buildCore() {
+    const R = Rc, pad = 4;
+    coreSize = Math.ceil((R + pad) * 2);
+    const c = document.createElement('canvas'); c.width = c.height = Math.ceil(coreSize * DPR * 1.1);
+    const g2 = c.getContext('2d'); const k = c.width / coreSize; g2.scale(k, k); g2.translate(coreSize / 2, coreSize / 2);
+    const g = g2.createRadialGradient(0 - R * .38, 0 - R * .45, R * .05, 0, 0, R * 1.02);
+    g.addColorStop(0, rgba(YH, 1)); g.addColorStop(.45, rgba(Y, 1)); g.addColorStop(.85, rgba(YD, 1)); g.addColorStop(1, rgba([120, 78, 0], 1));
+    g2.fillStyle = g; g2.beginPath(); g2.arc(0, 0, R, 0, TAU); g2.fill();
+    const sh = g2.createRadialGradient(0 + R * .3, 0 + R * .55, 0, 0 + R * .3, 0 + R * .55, R);
+    sh.addColorStop(0, `rgba(70,40,0,${.35 * 1})`); sh.addColorStop(1, 'rgba(70,40,0,0)');
+    g2.fillStyle = sh; g2.beginPath(); g2.arc(0, 0, R, 0, TAU); g2.fill();
+    g2.save(); g2.translate(0 - R * .34, 0 - R * .46); g2.rotate(-.55);
+    const sp = g2.createRadialGradient(0, 0, 0, 0, 0, R * .42);
+    sp.addColorStop(0, `rgba(255,255,255,${.6 * 1})`); sp.addColorStop(1, 'rgba(255,255,255,0)');
+    g2.fillStyle = sp; g2.beginPath(); g2.ellipse(0, 0, R * .42, R * .22, 0, 0, TAU); g2.fill();
+    g2.restore();
+    g2.strokeStyle = `rgba(255,236,170,${.55 * 1})`; g2.lineWidth = 1;
+    g2.beginPath(); g2.arc(0, 0, R - .5, 0, TAU); g2.stroke();
+
+    const fs = clamp(R * .3, 9, 12.5);
+    g2.font = `800 ${fs}px ${FD}`; g2.textAlign = 'center'; g2.textBaseline = 'middle';
+    if ('letterSpacing' in ctx) g2.letterSpacing = '1px';
+    g2.fillStyle = `rgba(20,14,0,${.88 * 1})`; g2.fillText('VENDAS', 0 + .5, 0 + 1);
+    if ('letterSpacing' in ctx) g2.letterSpacing = '0px';
+    coreSprite = c;
+  }
+
   /* Núcleo: esfera com reflexo, anel de marcações e batida */
   function drawCore(a) {
     const b = easeOut(core.beat);
@@ -232,25 +261,12 @@
       ctx.restore();
     }
 
-    const g = ctx.createRadialGradient(cx - R * .38, cy - R * .45, R * .05, cx, cy, R * 1.02);
-    g.addColorStop(0, rgba(YH, al)); g.addColorStop(.45, rgba(Y, al)); g.addColorStop(.85, rgba(YD, al)); g.addColorStop(1, rgba([120, 78, 0], al));
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
-    const sh = ctx.createRadialGradient(cx + R * .3, cy + R * .55, 0, cx + R * .3, cy + R * .55, R);
-    sh.addColorStop(0, `rgba(70,40,0,${.35 * al})`); sh.addColorStop(1, 'rgba(70,40,0,0)');
-    ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
-    ctx.save(); ctx.translate(cx - R * .34, cy - R * .46); ctx.rotate(-.55);
-    const sp = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .42);
-    sp.addColorStop(0, `rgba(255,255,255,${.6 * al})`); sp.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = sp; ctx.beginPath(); ctx.ellipse(0, 0, R * .42, R * .22, 0, 0, TAU); ctx.fill();
-    ctx.restore();
-    ctx.strokeStyle = `rgba(255,236,170,${.55 * al})`; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(cx, cy, R - .5, 0, TAU); ctx.stroke();
-
-    const fs = clamp(R * .3, 9, 12.5);
-    ctx.font = `800 ${fs}px ${FD}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '1px';
-    ctx.fillStyle = `rgba(20,14,0,${.88 * al})`; ctx.fillText('VENDAS', cx + .5, cy + 1);
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    if (coreSprite) {
+      const k = R / Rc;
+      ctx.save(); ctx.globalAlpha = al; ctx.translate(cx, cy); ctx.scale(k, k);
+      ctx.drawImage(coreSprite, -coreSize / 2, -coreSize / 2, coreSize, coreSize);
+      ctx.restore();
+    }
   }
 
   /* ---------- Cliques soltos chegando de fora ---------- */
@@ -407,7 +423,7 @@
   } else {
     window.addEventListener('resize', () => { if (setup() && !raf) render(); });
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildPills(); if (!raf && ready) (reduce ? still() : render()); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildCore(); buildPills(); if (!raf && ready) (reduce ? still() : render()); });
 
   // parallax 3D: só com mouse de verdade (no celular, balanço automático)
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
