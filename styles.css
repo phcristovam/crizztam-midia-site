@@ -996,3 +996,8 @@ video.svc-img { display: block; background: #0a0a0a; }
 /* blocos fora da tela ficam com as animações pausadas (script.js) */
 .anim-off, .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
 .footer-bottom { color: var(--muted); }
+
+/* v21 — celular: entrada das seções sem desfoque (o blur animado pesa em aparelhos fracos) */
+@media (pointer: coarse) {
+  .js .reveal { filter: none; transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
+}

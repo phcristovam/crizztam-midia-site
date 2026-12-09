@@ -6,7 +6,8 @@
 
   /* Refração SVG do liquid glass apenas em Chromium (Safari/Firefox ficam no blur) */
   const isChromium = !!window.chrome && /Chrome\//.test(navigator.userAgent);
-  if (isChromium && !reduce) document.documentElement.classList.add('lg-refract');
+  // no celular o filtro de refração é caro e quase imperceptível: fica só o blur
+  if (isChromium && !reduce && fine) document.documentElement.classList.add('lg-refract');
 
   /* Título do hero: divide em palavras para a entrada em máscara */
   const title = document.querySelector('[data-split]');

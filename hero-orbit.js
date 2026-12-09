@@ -48,7 +48,7 @@
   /* ---------- Estado ---------- */
   let w = 0, h = 0, cx = 0, cy = 0, Ro = 0, Ri = 0, Rc = 0, pillScale = 1;
   let time = 0, intro = 0, spin = 0, last = 0, raf = 0, inView = true, ready = false, DPR = 1;
-  let glowSprite = null, tickSprite = null, tickSize = 0, coreSprite = null, coreSize = 0;
+  let fontsBuilt = false, glowSprite = null, tickSprite = null, tickSize = 0, coreSprite = null, coreSize = 0;
   const pillCache = new Map();
   const BASE_PITCH = .82, BASE_ROLL = -.14;
   const cam = { pitch: BASE_PITCH, roll: BASE_ROLL };
@@ -64,6 +64,7 @@
   function setup() {
     const r = canvas.getBoundingClientRect();
     if (r.width < 10 || r.height < 10) return false;
+    if (Math.abs(r.width - w) < 1 && Math.abs(r.height - h) < 1 && glowSprite) return true; // mesmo tamanho: nada a refazer
     const dpr = DPR = Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 2);
     w = r.width; h = r.height;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
@@ -76,6 +77,7 @@
     Rc = Math.min(w, h) * .082;
     if (!leads.length) for (let i = 0; i < (lowPower ? 20 : 34); i++) leads.push(spawnLead({}, true));
     buildSprites();
+    if (document.fonts && document.fonts.status === 'loaded') fontsBuilt = true;
     return true;
   }
 
@@ -423,7 +425,7 @@
   } else {
     window.addEventListener('resize', () => { if (setup() && !raf) render(); });
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildCore(); buildPills(); if (!raf && ready) (reduce ? still() : render()); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (document.fonts.status !== 'loaded' || fontsBuilt) return; fontsBuilt = true; buildCore(); buildPills(); if (!raf && ready) (reduce ? still() : render()); });
 
   // parallax 3D: só com mouse de verdade (no celular, balanço automático)
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
