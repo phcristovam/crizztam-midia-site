@@ -1001,3 +1001,20 @@ video.svc-img { display: block; background: #0a0a0a; }
 @media (pointer: coarse) {
   .js .reveal { filter: none; transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
 }
+
+/* =========================================================
+   v22 — DESEMPENHO DE CARREGAMENTO
+   1) o conteúdo do topo aparece já no primeiro desenho
+      (só desliza de leve, sem esperar o JavaScript)
+   2) seções abaixo da dobra só são montadas perto da tela
+   ========================================================= */
+.js .hero .reveal { opacity: 1; filter: none; transform: none; transition: none; animation: heroIn .8s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes heroIn { from { transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) { .js .hero .reveal { animation: none; } }
+
+main > section:not(.hero), .site-footer, footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+/* ao navegar por link interno, monta tudo para a rolagem parar no lugar certo */
+.cv-full main > section, .cv-full footer { content-visibility: visible; }

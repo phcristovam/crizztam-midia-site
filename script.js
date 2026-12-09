@@ -120,6 +120,7 @@
 
   /* Cards de serviço: clique expande com descrição e especificações */
   const cards = [...document.querySelectorAll('.svc')];
+  let lastPick = -1e9; // hora do último "Quero este serviço"
   const setOpen = (card, open) => {
     card.classList.toggle('open', open);
     card.querySelector('.svc-toggle').setAttribute('aria-expanded', open);
@@ -133,7 +134,7 @@
       setOpen(card, willOpen);
     };
     const done = () => {
-      if (!willOpen) return;
+      if (!willOpen || performance.now() - lastPick < 3000) return; // já está indo para o formulário
       const top = card.getBoundingClientRect().top + scrollY - 100;
       scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
     };
@@ -156,9 +157,20 @@
 
   /* "Quero este serviço" já marca a opção no formulário */
   document.querySelectorAll('[data-pick]').forEach((a) => {
-    a.addEventListener('click', () => {
+    a.addEventListener('click', (e) => {
       const box = document.querySelector(`input[name="servico"][value="${a.dataset.pick}"]`);
       if (box) { box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
+      // rola até o formulário de forma explícita (não depende de outra rolagem em andamento)
+      const form = document.getElementById('contato');
+      if (!form) return;
+      e.preventDefault();
+      lastPick = performance.now();
+      document.documentElement.classList.add('cv-full');
+      requestAnimationFrame(() => {
+        const top = form.getBoundingClientRect().top + scrollY;
+        scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+        history.replaceState(null, '', '#contato');
+      });
     });
   });
 
@@ -263,4 +275,15 @@
     });
   }, { rootMargin: '120px 0px' });
   targets.forEach((t) => io.observe(t));
+})();
+
+/* ---------- Seções montadas sob demanda: antes de rolar por link interno, monta tudo ---------- */
+(() => {
+  const root = document.documentElement;
+  const full = () => root.classList.add('cv-full');
+  document.addEventListener('click', (e) => {
+    if (e.target.closest && e.target.closest('a[href^="#"], [data-pick]')) full();
+  }, true);
+  if (location.hash) full();
+  addEventListener('hashchange', full);
 })();
