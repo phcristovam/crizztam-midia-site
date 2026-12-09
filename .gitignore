@@ -1,0 +1,6 @@
+assets/raw/
+assets/sheet.jpg
+*.bak.html
+*.part
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+# Crizztam Mídia — site institucional
+
+Landing page da Crizztam Mídia: performance, CRM, automações de marketing, IA e desenvolvimento de aplicações para pequenas e médias empresas.
+
+Site estático (HTML, CSS e JavaScript puros, sem build).
+
+## Rodar localmente
+
+```bash
+python -m http.server 4180 --bind 127.0.0.1
+```
+
+Abra http://127.0.0.1:4180/
+
+## Estrutura
+
+- `index.html` — conteúdo e seções da página
+- `styles.css` — estilos (identidade preto, branco e amarelo `#FBC43A`, liquid glass)
+- `script.js` — animações, cards de serviço expansíveis, menu suspenso e envio do formulário
+- `assets/` — logo, monograma e foto
+
+## Formulário
+
+O formulário monta uma mensagem e abre o WhatsApp (`wa.me/5527981786015`) com o texto pronto.
+Ainda não grava os contatos em nenhum lugar; o envio depende de o visitante confirmar no WhatsApp.
+
+## Status
+
+Em desenvolvimento. Ainda não publicado.

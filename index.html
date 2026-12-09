@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crizztam Mídia · Performance, automações e IA para empresas</title>
+  <meta name="description" content="Landing pages, gestão de performance, CRM, automações de marketing e IA para pequenas e médias empresas.">
+  <link rel="icon" href="assets/cm-tile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=15">
+</head>
+<body>
+  <!-- Filtro SVG usado pelo liquid glass (refração) -->
+  <svg class="sr-only" aria-hidden="true" width="0" height="0">
+    <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2" result="soft"/>
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <div class="cursor-light" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="topo">
+    <nav class="nav glass" aria-label="Principal">
+      <a class="brand" href="#topo" aria-label="Crizztam Mídia, ir para o início">
+        <span class="brand-tile"><img src="assets/cm-black.png" alt="" width="28" height="25"></span>
+        <span class="brand-name">Crizztam <b>Mídia</b></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#metodo">Como trabalhamos</a></li>
+        <li><a href="#foco">Nosso foco</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="grid-lines"></div>
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="beam"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker reveal"><span class="dot-live"></span> Performance · CRM · Automações · IA</p>
+          <h1 class="hero-title reveal" data-split>
+            Marketing que funciona como <span class="hl">sistema.</span>
+          </h1>
+          <p class="hero-sub reveal">
+            Landing pages, tráfego de performance, CRM, automações e inteligência artificial conectados num único fluxo,
+            para pequenas e médias empresas captarem, atenderem e converterem leads todos os dias.
+          </p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-yellow btn-lg magnetic" href="#contato">Entrar em contato</a>
+            <a class="btn btn-ghost btn-lg glass" href="#servicos">Ver serviços</a>
+          </div>
+          <ul class="hero-proof reveal">
+            <li><svg viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1L2.7 15.5l1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z"/><path class="tick" d="M8 12.2l2.6 2.6L16.2 9"/></svg>Perfil verificado no Google</li>
+            <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path class="tick" d="M12 6.5V12l3.5 2"/></svg>Atendimento 24 horas</li>
+            <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle class="tick" cx="12" cy="9.5" r="2.4"/></svg>Espírito Santo · todo o Brasil</li>
+          </ul>
+        </div>
+
+        <!-- Visual: marca em vidro + eventos do sistema acontecendo -->
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="mark-glass glass glass-strong">
+            <img src="assets/cm-white.png" alt="">
+            <span class="mark-bar"></span>
+          </div>
+          <div class="event glass e1"><i class="ev-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><span><b>IA respondeu</b><small>Lead perguntou sobre horários</small></span></div>
+          <div class="event glass e2"><i class="ev-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5"/><rect x="16" y="4" width="5" height="7" rx="1.5"/></svg></i><span><b>Novo lead no CRM</b><small>Origem: Google Ads</small></span></div>
+          <div class="event glass e3"><i class="ev-ic yes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Venda registrada</b><small>Funil atualizado</small></span></div>
+        </div>
+      </div>
+
+      <!-- Assinatura visual: o fluxo do lead -->
+      <div class="container">
+        <div class="flow glass reveal" aria-label="Fluxo de um lead: anúncio, landing page, atendimento com IA, CRM e venda">
+          <div class="flow-track" aria-hidden="true">
+            <span class="flow-pulse"></span>
+            <span class="flow-pulse p2"></span>
+          </div>
+          <div class="flow-step"><i><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></i><b>Anúncio</b><small>Google &amp; Meta Ads</small></div>
+          <div class="flow-step"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 13h8M8 16h5"/></svg></i><b>Landing page</b><small>Rápida e focada</small></div>
+          <div class="flow-step"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></i><b>Atendimento IA</b><small>WhatsApp 24h</small></div>
+          <div class="flow-step"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5"/><rect x="16" y="4" width="5" height="7" rx="1.5"/></svg></i><b>CRM</b><small>Funil organizado</small></div>
+          <div class="flow-step is-goal"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>Venda</b><small>Medida e repetível</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESPAÇADOR ANIMADO ============ -->
+    <div class="divider" aria-hidden="true"><span class="divider-glow"></span><span class="divider-glow g2"></span></div>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <section class="section" id="servicos">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Tudo o que transforma clique em cliente.</h2>
+          <p class="section-sub">Toque em um serviço para ver o que está incluso. Cada um funciona sozinho, mas o resultado aparece quando eles conversam entre si.</p>
+        </header>
+
+        <div class="svc-grid">
+          <!-- 1 -->
+          <article class="svc" style="--vt: svc-lp">
+            <div class="svc-art" aria-hidden="true">
+              <div class="stage art-lp">
+                <div class="a-ui a-win">
+                  <div class="a-bar"><i></i><i></i><i></i><span>suaempresa.com.br</span></div>
+                  <div class="a-body"><span class="a-ln l1"></span><span class="a-ln l2"></span><span class="a-ln l3"></span><span class="a-cta">Quero orçamento</span></div>
+                </div>
+                <div class="a-ui a-gauge"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="arc" cx="18" cy="18" r="15.5" pathLength="100"/></svg><b>98</b><small>Velocidade</small></div>
+                <svg class="a-cursor" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z"/></svg>
+                <div class="a-ui a-toast"><i></i>Novo lead recebido</div>
+              </div>
+            </div>
+            <div class="svc-body">
+              <h3><button class="svc-toggle" aria-expanded="false" aria-controls="svc-lp">Landing pages</button></h3>
+              <p class="svc-sub">Alta conversão</p>
+              <p class="svc-desc">Páginas rápidas e focadas em transformar visita em contato.</p>
+              <span class="svc-more" aria-hidden="true">Ver detalhes <i></i></span>
+              <div class="svc-detail" id="svc-lp" hidden>
+                <p class="svc-lead">Criamos páginas pensadas para uma única ação: fazer o visitante entrar em contato. Estrutura, texto e design partem do seu público e da sua oferta, e tudo já nasce integrado ao CRM e às ferramentas de medição.</p>
+                <div class="spec">
+                  <div>
+                    <h4>O que está incluso</h4>
+                    <ul class="spec-list">
+                      <li>Estrutura e copy orientadas à conversão</li>
+                      <li>Design responsivo para celular e computador</li>
+                      <li>Formulário integrado ao CRM ou WhatsApp</li>
+                      <li>Pixel da Meta, GA4 e Tag Manager configurados</li>
+                      <li>Otimização de velocidade e SEO básico</li>
+                      <li>Variações para teste A/B</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Ideal para</h4>
+                    <p>Lançamentos, campanhas de tráfego pago e serviços que dependem de orçamento ou agendamento.</p>
+                    <h4>Ferramentas</h4>
+                    <ul class="tags"><li>WordPress</li><li>Webflow</li><li>Código próprio</li><li>GA4</li></ul>
+                  </div>
+                </div>
+                <a class="btn btn-yellow magnetic" href="#contato" data-pick="Landing page">Quero este serviço</a>
+              </div>
+            </div>
+            <button class="svc-close glass" aria-label="Fechar detalhes" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </article>
+
+          <!-- 2 -->
+          <article class="svc" style="--vt: svc-perf">
+            <div class="svc-art" aria-hidden="true">
+              <div class="stage art-perf">
+                <div class="a-ui a-panel">
+                  <div class="a-kpis"><span class="a-kpi">Leads <b>↑</b></span><span class="a-kpi">Custo por lead <b>↓</b></span></div>
+                  <svg class="a-chart" viewBox="0 0 272 112">
+                    <defs><linearGradient id="aArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FBC43A" stop-opacity=".4"/><stop offset="1" stop-color="#FBC43A" stop-opacity="0"/></linearGradient></defs>
+                    <path class="a-grid" d="M0 28H272M0 56H272M0 84H272"/>
+                    <path class="a-area" d="M0 100 C40 96 60 88 90 80 S140 66 170 54 S230 26 266 12 V112 H0Z"/>
+                    <path class="a-line" pathLength="1" d="M0 100 C40 96 60 88 90 80 S140 66 170 54 S230 26 266 12"/>
+                    <circle class="a-dot" r="4"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.42;1" calcMode="linear" path="M0 100 C40 96 60 88 90 80 S140 66 170 54 S230 26 266 12"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.88;.96;1" dur="6s" repeatCount="indefinite"/></circle>
+                  </svg>
+                  <span class="a-tip">Novo pico de leads</span>
+                </div>
+              </div>
+            </div>
+            <div class="svc-body">
+              <h3><button class="svc-toggle" aria-expanded="false" aria-controls="svc-perf">Gestão de performance</button></h3>
+              <p class="svc-sub">Google e Meta Ads</p>
+              <p class="svc-desc">Campanhas otimizadas por custo por lead e por venda, não por curtida.</p>
+              <span class="svc-more" aria-hidden="true">Ver detalhes <i></i></span>
+              <div class="svc-detail" id="svc-perf" hidden>
+                <p class="svc-lead">Planejamos, rodamos e otimizamos campanhas para trazer leads e seguidores qualificados. Toda decisão é tomada olhando quanto custa cada contato e cada venda, com rastreamento configurado de ponta a ponta.</p>
+                <div class="spec">
+                  <div>
+                    <h4>O que está incluso</h4>
+                    <ul class="spec-list">
+                      <li>Planejamento de campanhas e públicos</li>
+                      <li>Configuração de conversões e rastreamento</li>
+                      <li>Criação e teste de variações de anúncio</li>
+                      <li>Otimização semanal de lances e orçamento</li>
+                      <li>Relatório mensal com custo por lead e por venda</li>
+                      <li>Reunião de acompanhamento</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Ideal para</h4>
+                    <p>Empresas que querem previsibilidade na entrada de contatos e crescimento de audiência qualificada.</p>
+                    <h4>Ferramentas</h4>
+                    <ul class="tags"><li>Google Ads</li><li>Meta Ads</li><li>GA4</li><li>Looker Studio</li></ul>
+                  </div>
+                </div>
+                <a class="btn btn-yellow magnetic" href="#contato" data-pick="Tráfego / performance">Quero este serviço</a>
+              </div>
+            </div>
+            <button class="svc-close glass" aria-label="Fechar detalhes" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </article>
+
+          <!-- 3 -->
+          <article class="svc" style="--vt: svc-ia">
+            <div class="svc-art" aria-hidden="true">
+              <div class="stage art-ia">
+                <div class="a-ui a-chat">
+                  <div class="a-head"><i></i><span><b>Assistente</b><small>online agora</small></span></div>
+                  <p class="a-m in m1">Vocês abrem sábado?</p>
+                  <p class="a-m out m2">Sim, das 8h às 14h.</p>
+                  <p class="a-m in m3">Quero agendar às 10h</p>
+                  <p class="a-m out m4 a-typing"><i></i><i></i><i></i></p>
+                </div>
+              </div>
+            </div>
+            <div class="svc-body">
+              <h3><button class="svc-toggle" aria-expanded="false" aria-controls="svc-ia">IA e bots de conversação</button></h3>
+              <p class="svc-sub">Atendimento 24h</p>
+              <p class="svc-desc">Assistentes que respondem, qualificam e agendam no WhatsApp e no site.</p>
+              <span class="svc-more" aria-hidden="true">Ver detalhes <i></i></span>
+              <div class="svc-detail" id="svc-ia" hidden>
+                <p class="svc-lead">Implementamos assistentes com inteligência artificial treinados com as informações do seu negócio. Eles fazem o primeiro atendimento com o tom da sua empresa e passam a conversa para a equipe quando precisa de uma pessoa.</p>
+                <div class="spec">
+                  <div>
+                    <h4>O que está incluso</h4>
+                    <ul class="spec-list">
+                      <li>Bot no WhatsApp e/ou chat no site</li>
+                      <li>Treinamento com produtos, preços e regras do negócio</li>
+                      <li>Qualificação com as perguntas que você definir</li>
+                      <li>Agendamento e envio do lead para o CRM</li>
+                      <li>Transferência para atendente com histórico</li>
+                      <li>Ajustes contínuos com base nas conversas</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Ideal para</h4>
+                    <p>Negócios que recebem muitas perguntas repetidas ou perdem contatos fora do horário comercial.</p>
+                    <h4>Ferramentas</h4>
+                    <ul class="tags"><li>WhatsApp Business API</li><li>OpenAI</li><li>n8n</li></ul>
+                  </div>
+                </div>
+                <a class="btn btn-yellow magnetic" href="#contato" data-pick="IA e bots">Quero este serviço</a>
+              </div>
+            </div>
+            <button class="svc-close glass" aria-label="Fechar detalhes" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </article>
+
+          <!-- 4 -->
+          <article class="svc" style="--vt: svc-auto">
+            <div class="svc-art" aria-hidden="true">
+              <div class="stage art-auto">
+                <svg viewBox="0 0 300 184">
+                  <path class="a-wire" d="M78 92 H104"/><path class="a-wire" d="M196 92 C214 92 214 42 234 42"/><path class="a-wire" d="M196 92 C214 92 214 142 225 142"/>
+                  <circle class="a-spark" r="3.2"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear" path="M78 92 H104"/><animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+                  <circle class="a-spark" r="3.2"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;0;1" keyTimes="0;.5;1" calcMode="linear" path="M196 92 C214 92 214 42 234 42"/><animate attributeName="opacity" values="0;1" keyTimes="0;.5" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+                  <circle class="a-spark" r="3.2"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;0;1" keyTimes="0;.5;1" calcMode="linear" path="M196 92 C214 92 214 142 225 142"/><animate attributeName="opacity" values="0;1" keyTimes="0;.5" calcMode="discrete" dur="2.4s" repeatCount="indefinite"/></circle>
+                </svg>
+                <span class="a-node" style="left:46px;top:92px">Novo lead</span>
+                <span class="a-node hot" style="left:150px;top:92px">IA qualifica</span>
+                <span class="a-node end" style="left:262px;top:42px">CRM</span>
+                <span class="a-node end" style="left:262px;top:142px">Vendedor</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <h3><button class="svc-toggle" aria-expanded="false" aria-controls="svc-auto">Automações de marketing e IA</button></h3>
+              <p class="svc-sub">Processos no automático</p>
+              <p class="svc-desc">Follow-up, distribuição de leads e relatórios sem trabalho manual.</p>
+              <span class="svc-more" aria-hidden="true">Ver detalhes <i></i></span>
+              <div class="svc-detail" id="svc-auto" hidden>
+                <p class="svc-lead">Mapeamos as tarefas repetitivas do seu marketing e da sua venda e colocamos para rodar sozinhas. Onde faz sentido, a IA entra para resumir, classificar e responder.</p>
+                <div class="spec">
+                  <div>
+                    <h4>O que está incluso</h4>
+                    <ul class="spec-list">
+                      <li>Mapeamento dos processos repetitivos</li>
+                      <li>Follow-up automático por WhatsApp e e-mail</li>
+                      <li>Distribuição de leads por vendedor ou região</li>
+                      <li>Integração entre formulários, CRM e planilhas</li>
+                      <li>Tarefas com IA: resumos, classificação e respostas</li>
+                      <li>Alertas e relatórios automáticos</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Ideal para</h4>
+                    <p>Equipes pequenas que perdem horas por semana copiando dados e lembrando de retornar contatos.</p>
+                    <h4>Ferramentas</h4>
+                    <ul class="tags"><li>n8n</li><li>Make</li><li>Zapier</li><li>OpenAI</li></ul>
+                  </div>
+                </div>
+                <a class="btn btn-yellow magnetic" href="#contato" data-pick="Automações">Quero este serviço</a>
+              </div>
+            </div>
+            <button class="svc-close glass" aria-label="Fechar detalhes" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </article>
+
+          <!-- 5 -->
+          <article class="svc" style="--vt: svc-crm">
+            <div class="svc-art" aria-hidden="true">
+              <div class="stage art-crm">
+                <div class="a-ui a-col"><small>Novo</small><span class="a-kc"></span><span class="a-kc"></span></div>
+                <div class="a-ui a-col"><small>Proposta</small><span class="a-kc"></span></div>
+                <div class="a-ui a-col"><small>Fechado</small><span class="a-kc win"></span></div>
+                <span class="a-kc a-move"></span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <h3><button class="svc-toggle" aria-expanded="false" aria-controls="svc-crm">CRM estruturado</button></h3>
+              <p class="svc-sub">Para pequenas e médias empresas</p>
+              <p class="svc-desc">Funil organizado para você saber de onde vem cada venda.</p>
+              <span class="svc-more" aria-hidden="true">Ver detalhes <i></i></span>
+              <div class="svc-detail" id="svc-crm" hidden>
+                <p class="svc-lead">Estruturamos o CRM do jeito que a sua empresa vende. Cada oportunidade fica visível, com origem, etapa e responsável, e o funil se alimenta sozinho a partir do site, dos anúncios e do WhatsApp.</p>
+                <div class="spec">
+                  <div>
+                    <h4>O que está incluso</h4>
+                    <ul class="spec-list">
+                      <li>Escolha da ferramenta ou uso da que você já tem</li>
+                      <li>Desenho do funil e das etapas de venda</li>
+                      <li>Campos, etiquetas e origem de cada lead</li>
+                      <li>Integração com site, anúncios e WhatsApp</li>
+                      <li>Painéis de acompanhamento</li>
+                      <li>Treinamento da equipe</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Ideal para</h4>
+                    <p>Empresas que controlam vendas em planilha, caderno ou na memória do vendedor.</p>
+                    <h4>Ferramentas</h4>
+                    <ul class="tags"><li>RD Station CRM</li><li>Kommo</li><li>HubSpot</li><li>Pipedrive</li></ul>
+                  </div>
+                </div>
+                <a class="btn btn-yellow magnetic" href="#contato" data-pick="CRM">Quero este serviço</a>
+              </div>
+            </div>
+            <button class="svc-close glass" aria-label="Fechar detalhes" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </article>
+
+          <!-- 6 -->
+          <article class="svc" style="--vt: svc-app">
+            <div class="svc-art" aria-hidden="true">
+              <div class="stage art-app">
+                <div class="a-ui a-phone"><span class="a-notch"></span><div class="a-screen"><div class="a-feed"><span class="a-ln l1"></span><span class="a-tiles"><i></i><i></i></span><span class="a-ln l3"></span><span class="a-btn"></span><span class="a-tiles"><i></i><i></i></span><span class="a-ln l1"></span><span class="a-tiles"><i></i><i></i></span><span class="a-ln l3"></span><span class="a-btn"></span><span class="a-tiles"><i></i><i></i></span></div></div></div>
+                <div class="a-ui a-dash"><span class="a-ln l2"></span><div class="a-bars"><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:90%"></i><i style="--h:75%"></i></div></div>
+                <span class="a-ui a-sync"><i></i>Sincronizado</span>
+              </div>
+            </div>
+            <div class="svc-body">
+              <h3><button class="svc-toggle" aria-expanded="false" aria-controls="svc-app">Aplicações e apps</button></h3>
+              <p class="svc-sub">Sob medida</p>
+              <p class="svc-desc">Sistemas e apps que resolvem um processo específico do seu negócio.</p>
+              <span class="svc-more" aria-hidden="true">Ver detalhes <i></i></span>
+              <div class="svc-detail" id="svc-app" hidden>
+                <p class="svc-lead">Desenvolvemos aplicações sob medida quando nenhuma ferramenta pronta atende bem. Você paga só pelo que o seu processo precisa, sem funções sobrando.</p>
+                <div class="spec">
+                  <div>
+                    <h4>O que está incluso</h4>
+                    <ul class="spec-list">
+                      <li>Levantamento de requisitos e protótipo</li>
+                      <li>Painéis administrativos e sistemas internos</li>
+                      <li>Portais de cliente e áreas de membros</li>
+                      <li>Apps web que funcionam no celular (PWA)</li>
+                      <li>Integrações com outros sistemas via API</li>
+                      <li>Suporte e evolução após a entrega</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Ideal para</h4>
+                    <p>Negócios com um processo próprio que hoje depende de planilhas, papel ou várias ferramentas soltas.</p>
+                    <h4>Ferramentas</h4>
+                    <ul class="tags"><li>React</li><li>Next.js</li><li>Supabase</li><li>Node.js</li></ul>
+                  </div>
+                </div>
+                <a class="btn btn-yellow magnetic" href="#contato" data-pick="App / aplicação">Quero este serviço</a>
+              </div>
+            </div>
+            <button class="svc-close glass" aria-label="Fechar detalhes" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MÉTODO ============ -->
+    <section class="section method" id="metodo">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Como trabalhamos</h2>
+          <p class="section-sub">Um processo curto e transparente. Você sabe o que está sendo feito em cada etapa e por quê.</p>
+        </header>
+        <ol class="steps">
+          <li class="step reveal"><span class="step-n">1</span><h3>Análise</h3><p>Entendemos seu negócio, seus números atuais e onde os leads estão se perdendo hoje.</p></li>
+          <li class="step reveal"><span class="step-n">2</span><h3>Arquitetura</h3><p>Desenhamos o fluxo completo: anúncio, página, atendimento, CRM e acompanhamento.</p></li>
+          <li class="step reveal"><span class="step-n">3</span><h3>Implementação</h3><p>Construímos e integramos tudo, com rastreamento configurado desde o primeiro dia.</p></li>
+          <li class="step reveal"><span class="step-n">4</span><h3>Tração e ajuste</h3><p>Campanhas no ar, relatórios claros e otimização contínua com base em dados reais.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ QUEM SOMOS ============ -->
+    <section class="section about" id="quem-somos">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="portrait glass glass-strong">
+            <img class="portrait-img" src="assets/pedro.jpg" alt="Pedro Cristovam, fundador da Crizztam Mídia, sentado diante do notebook" width="1000" height="1000">
+            <div class="portrait-tag glass">
+              <b>Pedro Cristovam</b>
+              <span>Fundador · Crizztam Mídia</span>
+            </div>
+          </div>
+          <div class="exp-badge glass">
+            <b>8+</b>
+            <span>anos em<br>marketing</span>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <header class="reveal">
+            <h2 class="section-title">Quem somos</h2>
+          </header>
+          <p class="about-lead reveal">
+            A Crizztam Mídia nasceu para resolver um problema comum em pequenas e médias empresas:
+            investir em marketing sem ter uma estrutura que transforme contatos em vendas.
+          </p>
+          <p class="about-text reveal">
+            À frente da empresa está <strong>Pedro Cristovam</strong>, com mais de 8 anos de experiência em marketing digital,
+            tráfego pago e estratégias de captação de clientes. Ao longo desse caminho, acompanhou de perto a evolução das
+            ferramentas, das primeiras campanhas de performance à chegada da inteligência artificial, e passou a unir as duas
+            coisas: estratégia de marketing com tecnologia aplicada ao dia a dia do negócio.
+          </p>
+          <p class="about-text reveal">
+            Hoje, a Crizztam combina gestão de performance, CRM, automações e IA para construir sistemas que trabalham de forma
+            contínua: atraem o cliente certo, respondem rápido, organizam o funil e mostram com clareza o que está dando resultado.
+            Sem promessas vazias, com processo, dados e acompanhamento próximo.
+          </p>
+          <ul class="pillars">
+            <li class="reveal">
+              <i><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i>
+              <div><b>Performance</b><span>Decisões guiadas por custo por lead e por venda.</span></div>
+            </li>
+            <li class="reveal">
+              <i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></i>
+              <div><b>IA aplicada</b><span>Assistentes e automações inteligentes no seu processo.</span></div>
+            </li>
+            <li class="reveal">
+              <i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg></i>
+              <div><b>Transparência</b><span>Relatórios claros e contato direto com quem executa.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOCO ============ -->
+    <section class="section focus" id="foco">
+      <div class="container focus-grid">
+        <div class="focus-copy reveal">
+          <h2 class="section-title">Estrutura, não postagem.</h2>
+          <p class="section-sub">Não fazemos gestão de redes sociais nem produção de conteúdo. Nosso trabalho é a parte que fica por trás: o que faz o contato chegar, ser atendido e virar venda.</p>
+        </div>
+        <div class="compare glass glass-strong reveal">
+          <div class="compare-col yes">
+            <h3>Fazemos</h3>
+            <ul>
+              <li>Landing pages e sites</li>
+              <li>Tráfego pago com foco em leads</li>
+              <li>CRM: implantação e integração</li>
+              <li>Automações de marketing</li>
+              <li>IA, chatbots e agentes</li>
+              <li>Aplicações e apps sob medida</li>
+            </ul>
+          </div>
+          <div class="compare-col no">
+            <h3>Não fazemos</h3>
+            <ul>
+              <li>Social media</li>
+              <li>Calendário de postagens</li>
+              <li>Criação de conteúdo para feed</li>
+              <li>Gestão de comunidade</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FORMULÁRIO (final) ============ -->
+    <section class="section contact" id="contato">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <h2 class="section-title">Seu marketing pode trabalhar enquanto você atende.</h2>
+          <p class="section-sub">Conte sobre o seu negócio e receba uma análise gratuita com um plano de execução: o que dá para automatizar e por onde começar.</p>
+          <ol class="next-steps">
+            <li><b>Você envia</b><span>Nome, WhatsApp e o que precisa.</span></li>
+            <li><b>A gente responde</b><span>Pelo WhatsApp, para entender seu cenário.</span></li>
+            <li><b>Você recebe o plano de execução</b><span>Uma análise com o que fazer primeiro e por quê.</span></li>
+          </ol>
+        </div>
+
+        <form class="lead-form glass glass-strong reveal" novalidate>
+          <div class="form-head">
+            <h3>Solicite um orçamento</h3>
+            <p>Leva menos de um minuto.</p>
+          </div>
+          <label class="field">
+            <span>Seu nome</span>
+            <input type="text" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>WhatsApp</span>
+              <input type="tel" name="whats" autocomplete="tel" placeholder="(27) 90000-0000" required>
+            </label>
+            <label class="field">
+              <span>Empresa</span>
+              <input type="text" name="empresa" autocomplete="organization" placeholder="Nome do negócio">
+            </label>
+          </div>
+          <div class="field dd-field">
+            <span id="svc-label">O que você precisa?</span>
+            <div class="dd">
+              <button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="svc-label">
+                <span class="dd-value is-empty">Selecione um ou mais serviços</span><i aria-hidden="true"></i>
+              </button>
+              <div class="dd-menu" hidden>
+                <label class="dd-opt"><input type="checkbox" name="servico" value="Landing page"><span class="dd-check" aria-hidden="true"></span><span>Landing page</span></label>
+                <label class="dd-opt"><input type="checkbox" name="servico" value="Tráfego / performance"><span class="dd-check" aria-hidden="true"></span><span>Tráfego pago / performance</span></label>
+                <label class="dd-opt"><input type="checkbox" name="servico" value="CRM"><span class="dd-check" aria-hidden="true"></span><span>CRM</span></label>
+                <label class="dd-opt"><input type="checkbox" name="servico" value="Automações"><span class="dd-check" aria-hidden="true"></span><span>Automações</span></label>
+                <label class="dd-opt"><input type="checkbox" name="servico" value="IA e bots"><span class="dd-check" aria-hidden="true"></span><span>IA e bots de conversação</span></label>
+                <label class="dd-opt"><input type="checkbox" name="servico" value="App / aplicação"><span class="dd-check" aria-hidden="true"></span><span>Aplicações e apps</span></label>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-yellow btn-block magnetic" type="submit">Enviar e falar no WhatsApp</button>
+          <p class="form-note" role="status" aria-live="polite">Sem compromisso. Seus dados não são compartilhados.</p>
+        </form>
+      </div>
+    </section>
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="container faq-grid">
+        <header class="section-head reveal">
+          <h2 class="section-title">Dúvidas frequentes</h2>
+          <p class="section-sub">Não achou sua pergunta? Chame a gente no WhatsApp.</p>
+        </header>
+        <div class="faq">
+          <details class="glass reveal">
+            <summary>Atendem só empresas do Espírito Santo?</summary>
+            <p>Não. Somos do Espírito Santo, mas todo o trabalho pode ser feito à distância, para empresas de qualquer lugar do Brasil.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>Preciso contratar todos os serviços juntos?</summary>
+            <p>Não. Você pode começar só com uma landing page ou só com o CRM. Na análise inicial indicamos por onde começar para ter retorno mais rápido.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>Vocês usam o CRM que eu já tenho?</summary>
+            <p>Sim, sempre que possível. Integramos e organizamos a ferramenta que você já usa. Se não tiver nenhuma, indicamos a mais adequada ao seu tamanho e orçamento.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>O bot de IA substitui meu atendimento?</summary>
+            <p>Ele cuida do primeiro contato, tira dúvidas comuns e qualifica o lead. Quando precisa de uma pessoa, transfere a conversa para sua equipe com o histórico completo.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>O investimento em anúncios está incluso?</summary>
+            <p>Não. A verba de mídia é paga diretamente ao Google ou à Meta, na sua conta. Nós cobramos pela gestão e pela estrutura.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo-full.png" alt="Crizztam Mídia" width="190">
+      </div>
+      <div>
+        <h4>Serviços</h4>
+        <p>Landing pages · Performance</p>
+        <p>CRM · Automações</p>
+        <p>IA e bots · Apps</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a class="btn btn-yellow magnetic" href="https://wa.me/5527981786015" target="_blank" rel="noopener">
+          <svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>© <span id="ano"></span> Crizztam Mídia. Todos os direitos reservados.</small>
+    </div>
+  </footer>
+
+  <a class="wa-float glass magnetic" href="https://wa.me/5527981786015" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>
+  </a>
+
+  <script src="script.js?v=11"></script>
+</body>
+</html>
