@@ -14,7 +14,7 @@
   const ctx = canvas.getContext('2d');
 
   /* ---------- Paleta e utilitários ---------- */
-  const Y = [251, 196, 58], YH = [255, 220, 120], YD = [224, 166, 21], GR = [140, 140, 136], WH = [255, 255, 255];
+  const Y = [255, 178, 30], YH = [255, 205, 95], YD = [230, 149, 0], GR = [139, 136, 145], WH = [242, 240, 245];
   const TAU = Math.PI * 2;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -155,7 +155,7 @@
       const p = proj(r, a, pitch, roll);
       if (open) ctx.lineTo(p.x, p.y); else { ctx.moveTo(p.x, p.y); open = true; }
     }
-    ctx.strokeStyle = `rgba(255,255,255,${(alpha * (front ? .85 : .5)).toFixed(3)})`;
+    ctx.strokeStyle = `rgba(242,240,245,${(alpha * (front ? .85 : .5)).toFixed(3)})`;
     ctx.lineWidth = 1; ctx.stroke();
     // feixe: só os segmentos perto dele
     const SEG = .06;
@@ -189,22 +189,22 @@
     const pw = tw + 50, ph = 34, x = -pw / 2, y = -ph / 2;
     if (f > .01 && g === ctx) glow(0, 0, pw * .62, Y, .4 * f);
     const bgG = g.createLinearGradient(0, y, 0, y + ph);
-    bgG.addColorStop(0, 'rgba(38,35,28,.95)'); bgG.addColorStop(1, 'rgba(9,9,9,.95)');
+    bgG.addColorStop(0, 'rgba(38,33,44,.95)'); bgG.addColorStop(1, 'rgba(20,17,25,.95)');
     roundRect(g, x, y, pw, ph, 17); g.fillStyle = bgG; g.fill();
     const bd = g.createLinearGradient(x, y, x + pw, y + ph);
-    bd.addColorStop(0, rgba(Y, .45 + .55 * f)); bd.addColorStop(.55, 'rgba(255,255,255,.07)'); bd.addColorStop(1, rgba(Y, .18 + .6 * f));
+    bd.addColorStop(0, rgba(Y, .45 + .55 * f)); bd.addColorStop(.55, 'rgba(242,240,245,.07)'); bd.addColorStop(1, rgba(Y, .18 + .6 * f));
     g.strokeStyle = bd; g.lineWidth = 1; g.stroke();
-    g.strokeStyle = 'rgba(255,255,255,.16)';
+    g.strokeStyle = 'rgba(242,240,245,.16)';
     g.beginPath(); g.moveTo(x + 16, y + .6); g.lineTo(x + pw - 16, y + .6); g.stroke();
     // selo do ícone (acende quando o serviço envia dados)
     const bx = x + 17.5;
     g.beginPath(); g.arc(bx, 0, 12, 0, TAU);
-    g.fillStyle = f > .02 ? rgba(mix([60, 48, 18], Y, f), 1) : 'rgba(251,196,58,.13)'; g.fill();
+    g.fillStyle = f > .02 ? rgba(mix([62, 44, 12], Y, f), 1) : 'rgba(255,178,30,.13)'; g.fill();
     g.save(); g.translate(bx - 7.2, -7.2); g.scale(.6, .6);
-    g.strokeStyle = f > .5 ? '#111' : rgba(Y, 1); g.lineWidth = 2.2; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = f > .5 ? '#18151D' : rgba(Y, 1); g.lineWidth = 2.2; g.lineCap = 'round'; g.lineJoin = 'round';
     PATHS[n.icon].forEach((pp) => g.stroke(pp));
     g.restore();
-    g.fillStyle = '#f3f3f1'; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillStyle = '#ECEAF1'; g.textAlign = 'left'; g.textBaseline = 'middle';
     g.fillText(n.name, x + 36, .5);
   }
   function drawPill(n, p, a) {
@@ -227,23 +227,23 @@
     const c = document.createElement('canvas'); c.width = c.height = Math.ceil(coreSize * DPR * 1.1);
     const g2 = c.getContext('2d'); const k = c.width / coreSize; g2.scale(k, k); g2.translate(coreSize / 2, coreSize / 2);
     const g = g2.createRadialGradient(0 - R * .38, 0 - R * .45, R * .05, 0, 0, R * 1.02);
-    g.addColorStop(0, rgba(YH, 1)); g.addColorStop(.45, rgba(Y, 1)); g.addColorStop(.85, rgba(YD, 1)); g.addColorStop(1, rgba([120, 78, 0], 1));
+    g.addColorStop(0, rgba(YH, 1)); g.addColorStop(.45, rgba(Y, 1)); g.addColorStop(.85, rgba(YD, 1)); g.addColorStop(1, rgba([130, 72, 0], 1));
     g2.fillStyle = g; g2.beginPath(); g2.arc(0, 0, R, 0, TAU); g2.fill();
     const sh = g2.createRadialGradient(0 + R * .3, 0 + R * .55, 0, 0 + R * .3, 0 + R * .55, R);
     sh.addColorStop(0, `rgba(70,40,0,${.35 * 1})`); sh.addColorStop(1, 'rgba(70,40,0,0)');
     g2.fillStyle = sh; g2.beginPath(); g2.arc(0, 0, R, 0, TAU); g2.fill();
     g2.save(); g2.translate(0 - R * .34, 0 - R * .46); g2.rotate(-.55);
     const sp = g2.createRadialGradient(0, 0, 0, 0, 0, R * .42);
-    sp.addColorStop(0, `rgba(255,255,255,${.6 * 1})`); sp.addColorStop(1, 'rgba(255,255,255,0)');
+    sp.addColorStop(0, `rgba(242,240,245,${.6 * 1})`); sp.addColorStop(1, 'rgba(242,240,245,0)');
     g2.fillStyle = sp; g2.beginPath(); g2.ellipse(0, 0, R * .42, R * .22, 0, 0, TAU); g2.fill();
     g2.restore();
-    g2.strokeStyle = `rgba(255,236,170,${.55 * 1})`; g2.lineWidth = 1;
+    g2.strokeStyle = `rgba(255,226,160,${.55 * 1})`; g2.lineWidth = 1;
     g2.beginPath(); g2.arc(0, 0, R - .5, 0, TAU); g2.stroke();
 
     const fs = clamp(R * .3, 9, 12.5);
     g2.font = `800 ${fs}px ${FD}`; g2.textAlign = 'center'; g2.textBaseline = 'middle';
     if ('letterSpacing' in ctx) g2.letterSpacing = '1px';
-    g2.fillStyle = `rgba(20,14,0,${.88 * 1})`; g2.fillText('VENDAS', 0 + .5, 0 + 1);
+    g2.fillStyle = `rgba(24,21,29,${.88 * 1})`; g2.fillText('VENDAS', 0 + .5, 0 + 1);
     if ('letterSpacing' in ctx) g2.letterSpacing = '0px';
     coreSprite = c;
   }
