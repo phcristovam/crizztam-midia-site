@@ -195,7 +195,9 @@
   /* Máscara de telefone */
   const tel = document.querySelector('input[name="whats"]');
   tel?.addEventListener('input', () => {
-    let v = tel.value.replace(/\D/g, '').slice(0, 11);
+    let v = tel.value.replace(/\D/g, '');
+    if (v.length > 11 && v.startsWith('55')) v = v.slice(2); // preenchimento automático com +55
+    v = v.slice(0, 11);
     if (v.length > 6) v = `(${v.slice(0, 2)}) ${v.slice(2, v.length - 4)}-${v.slice(-4)}`;
     else if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
     else if (v.length) v = `(${v}`;
@@ -204,15 +206,18 @@
 
   /* Formulário → guarda o contato (czm-tracking) e abre a mensagem pronta no WhatsApp */
   const form = document.querySelector('.lead-form');
+  let lastSend = -Infinity;
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (performance.now() - lastSend < 1500) return; // clique duplo não envia duas vezes
     const nome = form.nome, whats = form.whats;
     let ok = true;
     [nome, whats].forEach((f) => f.classList.remove('invalid'));
     if (!nome.value.trim()) { nome.classList.add('invalid'); ok = false; }
-    if (whats.value.replace(/\D/g, '').length < 10) { whats.classList.add('invalid'); ok = false; }
+    // mesma regra do servidor: DDD + celular com 9 ou fixo
+    if (!/^[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(whats.value.replace(/\D/g, ''))) { whats.classList.add('invalid'); ok = false; }
     const note = form.querySelector('.form-note');
-    if (!ok) { note.textContent = 'Preencha nome e WhatsApp com DDD para continuar.'; note.classList.remove('ok'); return; }
+    if (!ok) { note.textContent = 'Confira o nome e o WhatsApp com DDD para continuar.'; note.classList.remove('ok'); return; }
     const servs = [...form.querySelectorAll('input[name="servico"]:checked')].map((c) => c.value);
     const msg = [
       `Olá! Sou ${nome.value.trim()}${form.empresa.value.trim() ? `, da ${form.empresa.value.trim()}` : ''}.`,
@@ -221,7 +226,8 @@
       `Meu WhatsApp: ${whats.value}`,
     ].filter(Boolean).join('\n');
     // guarda o contato no nosso banco; se falhar, o WhatsApp abre do mesmo jeito
-    try { window.czmTracking?.lead(form); } catch { /* não atrapalha o envio */ }
+    lastSend = performance.now();
+    try { window.czmTracking?.whatsapp?.(form.querySelector('[type=submit]')); window.czmTracking?.lead(form); } catch { /* não atrapalha o envio */ }
     note.textContent = 'Abrindo o WhatsApp com sua mensagem…'; note.classList.add('ok');
     window.open(`https://wa.me/5527981786015?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });
