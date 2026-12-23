@@ -202,7 +202,7 @@
     tel.value = v;
   });
 
-  /* Formulário → mensagem pronta no WhatsApp (sem backend nesta versão) */
+  /* Formulário → guarda o contato (czm-tracking) e abre a mensagem pronta no WhatsApp */
   const form = document.querySelector('.lead-form');
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -220,6 +220,8 @@
       servs.length ? `Interesse: ${servs.join(', ')}.` : '',
       `Meu WhatsApp: ${whats.value}`,
     ].filter(Boolean).join('\n');
+    // guarda o contato no nosso banco; se falhar, o WhatsApp abre do mesmo jeito
+    try { window.czmTracking?.lead(form); } catch { /* não atrapalha o envio */ }
     note.textContent = 'Abrindo o WhatsApp com sua mensagem…'; note.classList.add('ok');
     window.open(`https://wa.me/5527981786015?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });

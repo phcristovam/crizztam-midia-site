@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidade | Crizztam Mídia</title>
+  <meta name="description" content="O que medimos em Crizztam Mídia, por que e como recusar.">
+  <link rel="canonical" href="https://crizztam-midia.vercel.app/privacidade">
+  <meta name="theme-color" content="#18151D">
+  <link rel="icon" href="assets/icons/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <style>
+    @font-face { font-family: "Archivo"; font-weight: 500 900; font-stretch: 100% 120%; font-display: swap; src: url("assets/fonts/archivo.woff2") format("woff2"); }
+    @font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap; src: url("assets/fonts/manrope.woff2") format("woff2"); }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 56px 24px 72px; background: #18151D; color: #D8D5DE; font: 16px/1.7 Manrope, system-ui, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; }
+    h1, h2 { font-family: Archivo, system-ui, sans-serif; color: #F2F0F5; line-height: 1.15; font-variation-settings: "wdth" 110; }
+    h1 { font-size: clamp(30px, 6vw, 44px); margin: 28px 0 14px; } h2 { font-size: 21px; margin: 36px 0 8px; }
+    p, ul { margin: 0 0 12px; } ul { padding-left: 20px; } a { color: #FFB21E; }
+    button { min-height: 46px; padding: 0 20px; margin-right: 10px; border: 0; border-radius: 12px; background: #FFB21E; color: #18151D; font: 700 15px Manrope, sans-serif; cursor: pointer; }
+    .data { margin-top: 36px; color: #9E9BA4; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./">Voltar ao site</a>
+    <h1>Política de privacidade</h1>
+    <p>Explicamos aqui o que o site da Crizztam Mídia registra e para quê.</p>
+    <h2>O que medimos na visita</h2>
+    <ul>
+      <li>Páginas e seções lidas, tempo de leitura, rolagem e cliques.</li>
+      <li>De qual anúncio ou link você veio.</li>
+      <li>Tipo de aparelho, navegador, estado e cidade aproximados.</li>
+      <li>Avanço no formulário. O que você digita só é enviado quando você clica em enviar.</li>
+    </ul>
+    <p>Usamos isso para melhorar o site e entender quais anúncios funcionam.</p>
+    <h2>O que guardamos quando você envia o formulário</h2>
+    <p>Nome, WhatsApp, empresa e serviços de interesse, para responder ao seu pedido. Esses dados ficam ligados às suas visitas neste site.</p>
+    <h2>Onde ficam os dados</h2>
+    <p>Usamos um sistema próprio, hospedado na Vercel e no Supabase, que guardam os dados em nosso nome. Não vendemos dados nem os enviamos para redes de anúncio.</p>
+    <p>Um cookie chamado <b>czm_vid</b> reconhece este navegador por até um ano. Ele vale só para este site. O endereço IP não é guardado: dele vêm apenas o estado e a cidade aproximados e um código embaralhado, apagado em até dois dias, usado contra cadastros falsos.</p>
+    <h2>Por quanto tempo</h2>
+    <p>Os registros de visita são apagados após 12 meses. Os contatos ficam guardados enquanto forem úteis para o atendimento ou até você pedir para apagar.</p>
+    <h2>Recusar a medição</h2>
+    <p>A escolha vale para este navegador. Você pode mudar quando quiser.</p>
+    <p><button type="button" id="medir"></button> <span id="estado" role="status"></span></p>
+    <h2>Seus direitos</h2>
+    <p>Você pode pedir para ver, corrigir ou apagar seus dados. Fale com Pedro Cristovam, responsável pelo tratamento, no WhatsApp <a href="https://wa.me/5527981786015" rel="noopener">(27) 98178-6015</a>.</p>
+    <p class="data">Atualizada em 23 de dezembro de 2026.</p>
+  </main>
+  <script>
+    (function () {
+      var CHAVE = 'czm_nao_rastrear', botao = document.getElementById('medir'), estado = document.getElementById('estado');
+      function recusou() { try { return localStorage.getItem(CHAVE) === '1'; } catch (e) { return false; } }
+      function mostrar() {
+        botao.textContent = recusou() ? 'Permitir a medição' : 'Não medir minhas visitas';
+        estado.textContent = recusou() ? 'A medição está desligada neste navegador.' : 'A medição está ligada neste navegador.';
+      }
+      botao.addEventListener('click', function () {
+        try { if (recusou()) localStorage.removeItem(CHAVE); else { localStorage.setItem(CHAVE, '1'); localStorage.setItem('czm_aviso', '1'); } } catch (e) { /* sem armazenamento */ }
+        mostrar();
+      });
+      mostrar();
+    })();
+  </script>
+</body>
+</html>

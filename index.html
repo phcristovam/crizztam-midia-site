@@ -36,7 +36,7 @@
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="styles.css?v=30">
+  <link rel="stylesheet" href="styles.css?v=31">
 
   <!-- Dados estruturados (Google e buscadores com IA) -->
   <script type="application/ld+json">
@@ -750,7 +750,8 @@
           </ol>
         </div>
 
-        <form class="lead-form glass glass-strong reveal" novalidate>
+        <form class="lead-form glass glass-strong reveal" id="form-analise" novalidate>
+          <div class="form-extra" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
           <div class="form-head">
             <h3>Peça sua análise gratuita</h3>
             <p>Leva menos de um minuto.</p>
@@ -786,7 +787,8 @@
             </div>
           </div>
           <button class="btn btn-yellow btn-block magnetic" type="submit">Enviar e falar no WhatsApp</button>
-          <p class="form-note" role="status" aria-live="polite">Sem compromisso. Seus dados não são compartilhados.</p>
+          <p class="form-note" role="status" aria-live="polite">Sem compromisso. Usamos seus dados só para falar com você.</p>
+          <p class="form-privacy"><a href="privacidade">Política de privacidade</a></p>
         </form>
       </div>
     </section>
@@ -829,7 +831,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <small>© <span id="ano"></span> Crizztam Mídia. Todos os direitos reservados.</small>
+      <small>© <span id="ano"></span> Crizztam Mídia. Todos os direitos reservados. <a href="privacidade">Privacidade</a></small>
     </div>
   </footer>
 
@@ -837,7 +839,9 @@
     <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>
   </a>
 
-  <script src="script.js?v=20"></script>
+  <script src="script.js?v=21"></script>
   <script src="hero-orbit.js?v=6"></script>
+  <!-- medição própria (czm-tracking): ao atualizar o script, aumente o ?v= -->
+  <script async src="/czm/czm.js?v=1" data-versao="2026-12-23" data-aviso="privacidade"></script>
 </body>
 </html>

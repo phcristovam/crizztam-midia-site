@@ -1038,3 +1038,18 @@ main > section:not(.hero), .site-footer, footer {
   .nav-cta { min-height: 44px; padding-inline: 18px; }
   .svc-toggle { min-height: 44px; padding-block: 10px; }
 }
+
+/* ---------- Medição própria: aviso e campo invisível do formulário ---------- */
+.form-extra { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-privacy { font-size: 12.5px; text-align: center; margin-top: -6px; }
+.form-privacy a, .footer-bottom a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.czm-aviso {
+  position: fixed; left: 22px; bottom: 22px; z-index: 45; width: min(420px, calc(100vw - 124px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px;
+  background: #211D28; border: 1px solid var(--line-2); border-radius: var(--r-sm); box-shadow: 0 18px 50px rgba(9,7,12,.55);
+}
+.czm-aviso p { flex: 1 1 100%; margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--text); }
+.czm-aviso a { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
+.czm-aviso button { flex: 1; min-height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-2); background: transparent; color: var(--text); font: 700 13.5px var(--f-body); cursor: pointer; }
+.czm-aviso .czm-ok { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
+@media (max-width: 560px) { .czm-aviso { left: 12px; bottom: 12px; width: calc(100vw - 98px); padding: 14px; } }

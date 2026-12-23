@@ -22,7 +22,7 @@ Abra http://127.0.0.1:4180/
 ## Formulário
 
 O formulário monta uma mensagem e abre o WhatsApp (`wa.me/5527981786015`) com o texto pronto.
-Ainda não grava os contatos em nenhum lugar; o envio depende de o visitante confirmar no WhatsApp.
+Antes de abrir o WhatsApp, o contato é guardado no banco do `czm-tracking`. Se o rastreamento estiver fora do ar, o WhatsApp abre do mesmo jeito.
 
 ## Status
 
