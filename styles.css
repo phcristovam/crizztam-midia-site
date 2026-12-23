@@ -603,6 +603,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transform-origin: top; animation: ddIn .28s var(--ease);
 }
 .dd-menu[hidden] { display: none; }
+/* a lista abre empurrando o formulário; solta, ela era cortada pelo rodapé */
+.dd-menu { position: static; margin-top: 8px; }
+/* vários serviços marcados: o texto encurta com reticências em vez de alargar o formulário */
+.lead-form { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.dd-field, .dd, .dd-value { min-width: 0; }
+.dd-field { grid-template-columns: minmax(0, 1fr); }
+.dd-btn { max-width: 100%; }
 @keyframes ddIn { from { opacity: 0; transform: translateY(-6px) scaleY(.96); } }
 .dd-opt { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 8px; cursor: pointer; font-size: 14.5px; font-weight: 600; color: #D8D5DE; transition: background .2s, color .2s; }
 .dd-opt:hover { background: rgba(242,240,245,.06); color: var(--text); }
